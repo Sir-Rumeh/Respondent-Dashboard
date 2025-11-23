@@ -80,12 +80,36 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	}, [isOpen]);
 
 	const initialSurveyProperties: SurveyProperty[] = [
-		{ id: "1", property: "Gender", value: "All gender" },
-		{ id: "2", property: "State", value: "All states" },
-		{ id: "3", property: "Settlement", value: "All settlement types" },
-		{ id: "4", property: "Monthly Income", value: "All income levels" },
-		{ id: "5", property: "Age group", value: "All age groups" },
-		{ id: "6", property: "Education", value: "All levels" },
+		{
+			id: "1",
+			property: "Gender",
+			value: surveyPropertyDetails?.gender ? surveyPropertyDetails?.gender : "All gender",
+		},
+		{
+			id: "2",
+			property: "State",
+			value: surveyPropertyDetails?.state ? surveyPropertyDetails?.state : "All states",
+		},
+		{
+			id: "3",
+			property: "Settlement",
+			value: surveyPropertyDetails?.settlement ? surveyPropertyDetails?.settlement : "All settlement types",
+		},
+		{
+			id: "4",
+			property: "Monthly Income",
+			value: surveyPropertyDetails?.montly_income ? surveyPropertyDetails?.montly_income : "All income levels",
+		},
+		{
+			id: "5",
+			property: "Age group",
+			value: surveyPropertyDetails?.age_group ? surveyPropertyDetails?.age_group : "All age groups",
+		},
+		{
+			id: "6",
+			property: "Education",
+			value: surveyPropertyDetails?.education ? surveyPropertyDetails?.education : "All education levels",
+		},
 	];
 
 	const [surveyProperties, setSurveyProperties] = useState<SurveyProperty[]>(initialSurveyProperties);

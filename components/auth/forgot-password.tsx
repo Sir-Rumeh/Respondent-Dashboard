@@ -14,6 +14,7 @@ import { Mail, Loader2 } from "lucide-react";
 import { forgotPasswordSchema } from "@/lib/zod";
 import { useLoading } from "@/contexts/LoadingContext";
 import { handleForgotPasswordAction } from "./actions/forgot-password";
+import { forgotPassword } from "@/config/auth-actions";
 
 const ForgotPasswordComponent = () => {
 	const router = useRouter();
@@ -41,21 +42,14 @@ const ForgotPasswordComponent = () => {
 
 				if (!parsed.success) {
 				}
+				const res = await forgotPassword({ email });
 
-				const res = 1;
-				if (res) {
+				if (res.data) {
 					toast.success("Password Reset code has been sent to your email");
 					router.push("/auth/create-password");
+				} else {
+					toast.error("Please enter a valid email");
 				}
-
-				// const result = await handleForgotPasswordAction(formData)
-
-				// if (result?.success) {
-				//   toast.success('Password Reset code has been sent to your email')
-				//   router.push('/auth/create-password')
-				// } else {
-				//   toast.error('Please enter a valid email')
-				// }
 			} catch (error) {
 				console.error("Forgot password error:", error);
 				toast.error("Something went wrong. Please try again.");

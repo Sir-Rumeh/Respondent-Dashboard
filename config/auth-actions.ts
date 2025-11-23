@@ -48,6 +48,17 @@ export const getLoggedInUser = async (): Promise<any> => {
 	}
 };
 
+export const forgotPassword = async (payload?: any): Promise<any> => {
+	const url = "/api/forgot-password";
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.post(url, payload || {});
+		return response;
+	} catch (error) {
+		console.error("Verification failed:", error);
+		throw error;
+	}
+};
+
 // export const getUserById = async (id: string): Promise<any> => {
 //   try {
 //     const response: AxiosResponse<any> = await AxiosClient.get("/api/user", {

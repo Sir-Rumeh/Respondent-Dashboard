@@ -25,8 +25,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 						email,
 						password,
 					});
-					const user = { id: response.data.token, email: response.data.token };
-					return user;
+					if (response) {
+						const user = { id: response.data.token, email: response.data.token };
+						return user;
+					} else {
+						toast.error("Login failed. Please check your credentials and try again.");
+					}
+					return null;
 				} catch (error) {
 					if (error instanceof ZodError) {
 						return null;
