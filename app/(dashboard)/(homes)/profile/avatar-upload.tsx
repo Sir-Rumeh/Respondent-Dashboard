@@ -3,20 +3,39 @@
 import React, { useRef, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Camera } from "lucide-react";
+import { Camera, Loader2 } from "lucide-react";
 import DefaultUploadedImage from "@/public/assets/images/user-grid/user-grid-bg1.png";
 import { StaticImageData } from "next/image";
+import { updateProfilePic } from "@/config/profile-actions";
+import toast from "react-hot-toast";
 
-const AvatarUpload = () => {
-	const [imagePreview, setImagePreview] = useState<string | StaticImageData>(DefaultUploadedImage);
+const AvatarUpload = ({ currentProfilePic }: { currentProfilePic: string }) => {
+	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const [imagePreview, setImagePreview] = useState<string | StaticImageData>(
+		currentProfilePic ? currentProfilePic : DefaultUploadedImage
+	);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const file = e.target.files?.[0];
 		if (file) {
 			const reader = new FileReader();
-			reader.onloadend = () => {
-				setImagePreview(reader.result as string);
+			reader.onloadend = async () => {
+				const base64String = reader.result as string;
+				setImagePreview(base64String);
+				try {
+					setIsLoading(true);
+					const res = await updateProfilePic({
+						profile_image: base64String,
+					});
+					setIsLoading(false);
+					if (res) {
+						toast.success("Profile picture updated successfully!");
+					}
+				} catch (error) {
+					setIsLoading(false);
+					console.error("Upload failed", error);
+				}
 			};
 			reader.readAsDataURL(file);
 		}
@@ -25,20 +44,28 @@ const AvatarUpload = () => {
 	return (
 		<div className="avatar-upload">
 			<div className="avatar-edit absolute top-[8rem] end-[5rem] z-[1] cursor-pointer">
-				<Input
-					type="file"
-					id="imageUpload"
-					accept=".png, .jpg, .jpeg"
-					ref={fileInputRef}
-					onChange={handleImageChange}
-					hidden
-				/>
-				<Label
-					htmlFor="imageUpload"
-					className="w-8 h-8 flex justify-center items-center bg-primary/20 dark:bg-primary/70 text-primary/90 dark:text-prmary/90 border border-primary/90 hover:bg-primary/20 text-lg rounded-full cursor-pointer"
-				>
-					<Camera className="w-4 h-4 text-primary/80" />
-				</Label>
+				{isLoading ? (
+					<>
+						<Loader2 className="animate-spin h-[35px] w-[35px] text-primary" />
+					</>
+				) : (
+					<>
+						<Input
+							type="file"
+							id="imageUpload"
+							accept=".png, .jpg, .jpeg"
+							ref={fileInputRef}
+							onChange={handleImageChange}
+							hidden
+						/>
+						<Label
+							htmlFor="imageUpload"
+							className="w-8 h-8 flex justify-center items-center bg-primary/20 dark:bg-primary/70 text-primary/90 dark:text-prmary/90 border border-primary/90 hover:bg-primary/20 text-lg rounded-full cursor-pointer"
+						>
+							<Camera className="w-4 h-4 text-primary/80" />
+						</Label>
+					</>
+				)}
 			</div>
 			<img
 				src={typeof imagePreview === "string" ? imagePreview : imagePreview.src}

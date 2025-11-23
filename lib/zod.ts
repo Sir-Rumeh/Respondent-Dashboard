@@ -1,3 +1,4 @@
+import { sponsorTypes } from "@/utils/constants";
 import { z } from "zod";
 
 // Password Schema Base
@@ -85,6 +86,15 @@ export const formSchema = z.object({
 	email: z.string().email("Invalid email"),
 	phone: z.string().min(10, "Phone number is required"),
 	password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+export const updateProfileSchema = z.object({
+	name: z.string().min(1, "Name is required"),
+	sponsorType: z.string().min(1, "Sponsor type is required"),
+	email: z.string().email("Invalid email"),
+	number: z.string().min(10, "Phone number is required"),
+	state: z.string().min(1, "State is required"),
+	lga: z.string().min(1, "Lga is required"),
 });
 
 export type FormSchemaType = z.infer<typeof formSchema>;

@@ -256,7 +256,6 @@ export default function DashboardPage() {
 						<div className="">
 							<Table>
 								<TableBody className="flex flex-col gap-y-5 bg-gray-100 ">
-									<NoActiveSurveySVG />
 									{!surveys || surveys.length < 1 ? (
 										<div className="flex items-center w-full justify-center mt-[10%]">
 											<NoActiveSurveySVG />
