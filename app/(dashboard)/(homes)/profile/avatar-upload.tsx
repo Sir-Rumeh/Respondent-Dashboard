@@ -40,11 +40,10 @@ const AvatarUpload = () => {
 					<Camera className="w-4 h-4 text-primary/80" />
 				</Label>
 			</div>
-
 			<img
-				src="assets/images/user-grid/user-grid-img14.png"
-				alt=""
-				className="border br-white border-width-2-px w-200-px h-[200px] rounded-full object-fit-cover mx-auto"
+				src={typeof imagePreview === "string" ? imagePreview : imagePreview.src}
+				alt="User Avatar"
+				className="border br-white border-width-2-px w-[200px] h-[200px] rounded-full object-cover mx-auto"
 			/>
 		</div>
 	);
