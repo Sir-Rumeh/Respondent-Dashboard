@@ -158,6 +158,7 @@ const CreateSurveyPage = () => {
 		}
 		return isValid;
 	};
+
 	const handleValidateQuestion = (questions: Question[], id: number): boolean => {
 		let isValid = true;
 		const q = questions.find((question) => question.id === id);
@@ -217,6 +218,8 @@ const CreateSurveyPage = () => {
 	};
 
 	useEffect(() => {
+		if (!surveyId) return router.push("/dashboard");
+
 		const fetchSurveyDetails = async () => {
 			setIsLoading(true);
 			try {

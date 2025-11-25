@@ -47,45 +47,6 @@ interface Survey {
 	status: number | "Open" | "Closed" | "Draft";
 }
 
-const mockSurveys: Survey[] = [
-	{
-		title: "Creativity feedback survey",
-		created: "01 Jun 2025",
-		modified: "02 Jun 2025",
-		responses: "7/10 Responses",
-		questions: 15,
-		avgTime: "2.5 min",
-		status: "Open",
-	},
-	{
-		title: "Customer relation survey",
-		created: "01 Jun 2025",
-		modified: "02 Jun 2025",
-		responses: "10/10 Responses",
-		questions: 10,
-		avgTime: "1.5 min",
-		status: "Closed",
-	},
-	{
-		title: "Delivery rate feedback survey",
-		created: "01 Jun 2025",
-		modified: "02 Jun 2025",
-		responses: "0/10 Responses",
-		questions: 12,
-		avgTime: "2 min",
-		status: "Draft",
-	},
-	{
-		title: "Standard feedback survey",
-		created: "01 Jun 2025",
-		modified: "02 Jun 2025",
-		responses: "0/10 Responses",
-		questions: 9,
-		avgTime: "1 min",
-		status: "Draft",
-	},
-];
-
 const getStatusBadge = (status: Survey["status"]) => {
 	switch (status) {
 		case 1:
@@ -115,8 +76,8 @@ const getStatusBadge = (status: Survey["status"]) => {
 	}
 };
 
-const getProgressBarColor = (responses: number) => {
-	const percentage = (responses / 10) * 100;
+const getProgressBarColor = (responses: number, neededResponse: number) => {
+	const percentage = (responses / neededResponse) * 100;
 	if (percentage === 100) return "bg-[#8B1A10]";
 	if (percentage > 0) return "bg-[#249B00]";
 	return "bg-gray-200";
@@ -176,6 +137,7 @@ export default function DashboardPage() {
 									className={cn(
 										"bg-transparent border border-primary hover:bg-primary/20  text-primary rounded-lg p-5"
 									)}
+									onClick={() => router.push("/profile")}
 								>
 									<Edit />
 									Edit Details
@@ -295,17 +257,21 @@ export default function DashboardPage() {
 												<TableCell className="w-full flex items-center justify-end py-6">
 													<div className="flex items-center gap-2 justify-end ">
 														<span className="text-gray-500 font-normal">
-															{survey.responses}/10
+															{survey.total_responds ?? 0}/
+															{survey.needed_respondsn ?? 10}
 														</span>
 														<div className="h-3 w-40 bg-gray-200 rounded-full">
 															<div
 																className={`h-full rounded-full ${getProgressBarColor(
-																	survey.responses
+																	survey.total_responds as number,
+																	survey.needed_responds as number
 																)}`}
 																style={{
 																	width: `${
-																		(parseInt(survey.responses) /
-																			10) *
+																		(parseInt(
+																			survey.total_responds
+																		) /
+																			survey.needed_responds) *
 																		100
 																	}%`,
 																}}

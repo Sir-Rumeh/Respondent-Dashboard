@@ -28,7 +28,7 @@ const ViewProfileSidebar = () => {
 	const form = useForm<z.infer<typeof updateProfileSchema>>({
 		resolver: zodResolver(updateProfileSchema),
 		defaultValues: {
-			name: loggedInUser?.account_name || "",
+			name: `${loggedInUser?.firstname} ${loggedInUser?.lastname}` || "",
 			sponsorType: loggedInUser?.sponsor_type || "",
 			email: loggedInUser?.email || "",
 			number: loggedInUser?.phone_number || "",

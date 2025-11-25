@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { LoadingProvider } from "@/contexts/LoadingContext";
 import { ClientOnly } from "./client-only";
+import Script from "next/script";
 const inter = Inter({
 	subsets: ["latin"],
 	display: "swap",
@@ -46,9 +47,12 @@ export default async function RootLayout({
 }>) {
 	return (
 		<html lang="en" suppressHydrationWarning>
+			<head>
+				<Script src="https://accounts.google.com/gsi/client" strategy="lazyOnload" />
+			</head>
 			<body className={`${inter.className} antialiased`}>
 				{/* <ClientOnly> */}
-					<LoadingProvider>{children}</LoadingProvider>
+				<LoadingProvider>{children}</LoadingProvider>
 				{/* </ClientOnly> */}
 			</body>
 		</html>
