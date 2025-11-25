@@ -50,6 +50,10 @@ interface Question {
 	sectionId: number;
 }
 
+interface QuestionIdMap {
+	[localId: number]: number; // Maps local ID (key) to permanent DB ID (value)
+}
+
 const CreateSurveyPage = () => {
 	const [isCheckoutModal, setIsCheckoutModal] = useState<boolean>(false);
 	const router = useRouter();
@@ -65,6 +69,7 @@ const CreateSurveyPage = () => {
 	const [deleteQuestionLoadingStates, setDeleteQuestionLoadingStates] = useState<{ [key: number]: boolean }>({});
 	const [addedQuestionIds, setAddedQuestionIds] = useState<number[]>([]);
 	const [numberOfQuestions, setNumberOfQuestions] = useState<number>(0);
+	const [questionDbIdMap, setQuestionDbIdMap] = useState<QuestionIdMap>({});
 	const [sections, setSections] = useState<SectionInterface[]>([{ id: 1, title: "Section 1" }]);
 	const [questions, setQuestions] = useState<Question[]>([
 		{
@@ -75,6 +80,10 @@ const CreateSurveyPage = () => {
 			sectionId: 1,
 		},
 	]);
+
+	const getDbQuestionId = (localId: number): number | undefined => {
+		return questionDbIdMap[localId];
+	};
 
 	const handleAddSection = () => {
 		const newSectionId = sections.length + 1;
@@ -111,7 +120,8 @@ const CreateSurveyPage = () => {
 		if (wasAddedToSurvey) {
 			setDeleteQuestionLoadingStates((prev) => ({ ...prev, [id]: true }));
 			try {
-				await deleteSurveyQuestion(id);
+				const questionId = getDbQuestionId(id);
+				await deleteSurveyQuestion(questionId);
 				setQuestions(questions.filter((question) => question.id !== id));
 				setAddedQuestionIds((prev) => prev.filter((qId) => qId !== id)); // Remove from tracked added IDs
 				toast.success("Question deleted successfully from the survey.");
@@ -253,9 +263,11 @@ const CreateSurveyPage = () => {
 			if (res) {
 				setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
 				setAddedQuestionIds((prev) => [...prev, question.id]);
+				setQuestionDbIdMap((prev) => ({
+					...prev,
+					[question.id]: res.data.id,
+				}));
 				toast.success("Question added successfully");
-				console.log(res.data.id);
-				// Do something with the res question id
 			}
 		} catch (error) {
 			setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
