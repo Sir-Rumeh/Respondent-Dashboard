@@ -52,23 +52,21 @@ const NotificationsList = () => {
 			<DashboardBreadcrumb title="Notification Alert" text="Notification Alert" />
 
 			<div className="flex flex-col items-center w-full">
-				<div className="w-full  p-6 bg-white rounded-xl border border-border shadow-sm">
-					<h2 className="text-2xl font-bold mb-6 text-gray-800">Your Notifications</h2>
+				<div className="w-full  p-6 bg-background rounded-xl border border-border shadow-sm">
+					<h2 className="text-2xl font-bold mb-6">Your Notifications</h2>
 
 					<div className="space-y-4">
 						{notifications.map((notification) => (
 							<div
 								key={notification.id}
-								className="flex items-start justify-between p-4 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer"
+								className="flex items-start justify-between p-4 rounded-lg bg-card hover:bg-gray-100 transition-colors cursor-pointer"
 							>
 								<div className="flex-1">
-									<h4 className="text-lg font-semibold text-gray-900">
-										{notification.title}
-									</h4>
-									<p className="text-sm text-gray-600 mt-1">{notification.description}</p>
+									<h4 className="text-lg font-semibold ">{notification.title}</h4>
+									<p className="text-sm  mt-1">{notification.description}</p>
 								</div>
 								<div className="text-right ml-4 flex-shrink-0">
-									<span className="text-xs text-gray-500">
+									<span className="text-xs ">
 										{format(notification.time, "MMM d, yyyy h:mm a")}
 									</span>
 								</div>

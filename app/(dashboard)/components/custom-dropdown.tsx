@@ -34,7 +34,7 @@ function CustomDropdown({
 				>
 					{defaultValue ? <>{defaultValue}</> : <SelectValue placeholder={placeholder} />}
 				</SelectTrigger>
-				<SelectContent className="rounded-md bg-white">
+				<SelectContent className="rounded-md bg-background">
 					{options?.map((option) => {
 						return (
 							<SelectItem className="cursor-pointer" value={option.value}>

@@ -128,7 +128,7 @@ export default function DashboardPage() {
 			{isLoading ? (
 				<DashboardSkeleton />
 			) : (
-				<div className="bg-gray-100 min-h-screen px-6 xl:px-8 ">
+				<div className="bg-background min-h-screen px-6 xl:px-8 ">
 					<div className="flex flex-col">
 						<div className="w-full rounded-lg shadow-sm border border-primary/50 mt-6 bg-primary/6 px-8 py-4">
 							<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${username ?? ""}`}</h5>
@@ -165,10 +165,10 @@ export default function DashboardPage() {
 								className="bg-foreground rounded-3xl relative cursor-pointer active:scale-[.95]  transition-all disabled:pointer-events-none"
 							>
 								<CardContent className="flex flex-col items-center justify-center min-w-[220px] h-[100%]">
-									<CardTitle className="text-2xl font-bold text-gray-800 mt-2">
-										<Plus className="h-6 w-6 text-white" />
+									<CardTitle className="text-2xl font-bold text-input mt-2">
+										<Plus className="h-6 w-6 text-input" />
 									</CardTitle>
-									<CardDescription className=" text-white font-bold px-4 ">
+									<CardDescription className=" text-input font-bold px-4 ">
 										Create Survey
 									</CardDescription>
 								</CardContent>
@@ -202,17 +202,13 @@ export default function DashboardPage() {
 							</Card>
 							<div className="flex items-center justify-between flex-grow gap-6">
 								<Card className="bg-primary/6 rounded-lg shadow-sm border border-primary/50 py-5 px-5 flex flex-col  justify-center items-center text-center w-full">
-									<CardTitle className="text-2xl font-bold text-gray-800 mt-2">
-										95%
-									</CardTitle>
+									<CardTitle className="text-2xl font-bold text-input mt-2">95%</CardTitle>
 									<CardDescription className="text-sm font-medium text-gray-500">
 										Completion Rate
 									</CardDescription>
 								</Card>
 								<Card className="bg-primary/6 rounded-lg shadow-sm border border-primary/50 py-5 px-5 flex flex-col  justify-center items-center text-center w-full">
-									<CardTitle className="text-2xl font-bold text-gray-800 mt-2">
-										126
-									</CardTitle>
+									<CardTitle className="text-2xl font-bold text-input mt-2">126</CardTitle>
 									<CardDescription className="text-sm font-medium text-gray-500">
 										Total Respondents
 									</CardDescription>
@@ -239,7 +235,7 @@ export default function DashboardPage() {
 							</div>
 							<div className="">
 								<Table>
-									<TableBody className="flex flex-col gap-y-5 bg-gray-100 ">
+									<TableBody className="flex flex-col gap-y-5 bg-background ">
 										{!surveys || surveys.length < 1 ? (
 											<div className="flex items-center w-full justify-center mt-[10%]">
 												<NoActiveSurveySVG />
@@ -247,7 +243,7 @@ export default function DashboardPage() {
 										) : (
 											surveys.map((survey, index) => (
 												<TableRow
-													className="bg-white rounded-lg w-full py-4 flex items-center justify-start gap-5 relative cursor-pointer"
+													className="bg-card rounded-lg w-full py-4 flex items-center justify-start gap-5 relative cursor-pointer"
 													key={index}
 													onClick={() => {
 														setSurveyId(survey.id);
@@ -269,7 +265,7 @@ export default function DashboardPage() {
 																	<EditIconSVG />
 																</button>
 															</span>
-															<span className="text-gray-500 font-normal text-xs">
+															<span className="font-normal text-xs">
 																Created on {survey.created} | Modified{" "}
 																{survey.modified}
 															</span>
@@ -278,7 +274,7 @@ export default function DashboardPage() {
 													<div className="px-3 py-8 border-r border-foreground/40"></div>
 													<TableCell className="w-full flex items-center justify-end py-6">
 														<div className="flex items-center gap-2 justify-end ">
-															<span className="text-gray-500 font-normal">
+															<span className="font-normal">
 																{survey.total_responds ?? 0}/
 																{survey.needed_respondsn ?? 10}
 															</span>
@@ -306,18 +302,14 @@ export default function DashboardPage() {
 														<p className="text-xl font-bold">
 															{survey.num_questions}
 														</p>
-														<p className='text-gray-500 font-normal"'>
-															Questions
-														</p>
+														<p className='font-normal"'>Questions</p>
 													</TableCell>
 													<div className="px-3 py-8 border-r border-foreground/40"></div>
 													<TableCell className="w-full flex flex-col items-center justify-center">
 														<p className=" text-xl font-bold">
 															{survey.avg_time}
 														</p>
-														<p className='text-gray-500 font-normal"'>
-															Average time spent
-														</p>
+														<p className='font-normal"'>Average time spent</p>
 													</TableCell>
 													<TableCell className="absolute -top-2 right-3">
 														{getStatusBadge(survey.status)}
