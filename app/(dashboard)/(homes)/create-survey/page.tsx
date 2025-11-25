@@ -29,7 +29,7 @@ import CustomDropdown from "../../components/custom-dropdown";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import CheckoutModal from "./checkout-modal";
 import toast from "react-hot-toast";
-import { addQuestionToSurvey, viewSurveyDetails } from "@/config/survey-actions";
+import { addQuestionToSurvey, deleteSurveyQuestion, viewSurveyDetails } from "@/config/survey-actions";
 
 // export const metadata: Metadata = {
 // 	title: "Create Survey - SurveyPlus",
@@ -62,6 +62,7 @@ const CreateSurveyPage = () => {
 	const [surveyDetails, setSurveyDetails] = useState<any>();
 	const [category, setCategory] = useState<string>("");
 	const [addToSurveyloadingStates, setAddToSurveyloadingStates] = useState<{ [key: number]: boolean }>({});
+	const [deleteQuestionLoadingStates, setDeleteQuestionLoadingStates] = useState<{ [key: number]: boolean }>({});
 	const [addedQuestionIds, setAddedQuestionIds] = useState<number[]>([]);
 	const [numberOfQuestions, setNumberOfQuestions] = useState<number>(0);
 	const [sections, setSections] = useState<SectionInterface[]>([{ id: 1, title: "Section 1" }]);
@@ -104,8 +105,26 @@ const CreateSurveyPage = () => {
 		]);
 	};
 
-	const handleDeleteQuestion = (id: number) => {
-		setQuestions(questions.filter((question) => question.id !== id));
+	const handleDeleteQuestion = async (id: number) => {
+		// Check if the question was added to the survey (i.e., if it has an entry in the DB)
+		const wasAddedToSurvey = addedQuestionIds.includes(id);
+		if (wasAddedToSurvey) {
+			setDeleteQuestionLoadingStates((prev) => ({ ...prev, [id]: true }));
+			try {
+				await deleteSurveyQuestion(id);
+				setQuestions(questions.filter((question) => question.id !== id));
+				setAddedQuestionIds((prev) => prev.filter((qId) => qId !== id)); // Remove from tracked added IDs
+				toast.success("Question deleted successfully from the survey.");
+			} catch (error) {
+				toast.error("Failed to delete question from the survey.");
+				console.error("Deletion error:", error);
+			} finally {
+				setDeleteQuestionLoadingStates((prev) => ({ ...prev, [id]: false }));
+			}
+		} else {
+			setQuestions(questions.filter((question) => question.id !== id));
+			toast.success("Question deleted locally.");
+		}
 	};
 
 	const handleQuestionChange = (id: number, field: keyof Question, value: any) => {
@@ -539,8 +558,33 @@ const CreateSurveyPage = () => {
 															</>
 														)}
 														<div className="flex justify-end items-center gap-4 mt-3">
-															{/* --- MODIFICATION: Fixed delete logic to target specific question ID --- */}
 															<Button
+																onClick={() =>
+																	handleDeleteQuestion(question.id)
+																}
+																variant="outline"
+																className="flex items-center gap-2 border-primary text-primary hover:bg-primary hover:border-none"
+																disabled={
+																	deleteQuestionLoadingStates[
+																		question.id
+																	]
+																} // Disable while loading
+															>
+																{deleteQuestionLoadingStates[
+																	question.id
+																] ? (
+																	<>
+																		<Loader2 className="h-4 w-4 animate-spin" />{" "}
+																		Deleting...
+																	</>
+																) : (
+																	<>
+																		<Trash2 className="h-4 w-4" />{" "}
+																		Delete
+																	</>
+																)}
+															</Button>
+															{/* <Button
 																onClick={() =>
 																	handleDeleteQuestion(question.id)
 																}
@@ -548,7 +592,7 @@ const CreateSurveyPage = () => {
 																className="flex items-center gap-2 border-primary text-primary hover:bg-primary hover:border-none"
 															>
 																<Trash2 className="h-4 w-4" /> Delete
-															</Button>
+															</Button> */}
 
 															<Button
 																onClick={() =>

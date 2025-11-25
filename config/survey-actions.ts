@@ -73,6 +73,18 @@ export const addQuestionToSurvey = async (payload: AddSurveyQuestionsInterface):
 	}
 };
 
+export const deleteSurveyQuestion = async (id: any): Promise<any> => {
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.get("/api/delete-question", {
+			params: { survey_id: id },
+		});
+		return response;
+	} catch (error) {
+		console.error("Delete survey failed:", error);
+		throw error;
+	}
+};
+
 export const editSurveyGender = async (payload: EditSurveyGenderInterface): Promise<any> => {
 	const url = "/api/properties/survey-gender";
 	try {

@@ -18,6 +18,7 @@ import {
 	Edit2,
 	Edit2Icon,
 	Edit3,
+	EditIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -251,8 +252,20 @@ export default function DashboardPage() {
 													}}
 												>
 													<TableCell className="">
-														<Button variant="ghost" size="icon">
-															<EllipsisVertical className="h-4 w-4" />
+														<Button
+															variant="ghost"
+															size="icon"
+															onClick={(e) => {
+																e.preventDefault();
+																e.stopPropagation();
+																router.push(
+																	`/create-survey?from=dashboard&surveyId=${encodeURIComponent(
+																		survey.id
+																	)}`
+																);
+															}}
+														>
+															<EditIcon className="h-4 w-4" />
 														</Button>
 													</TableCell>
 													<TableCell className="font-medium min-w-[400px]">
