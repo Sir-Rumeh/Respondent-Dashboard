@@ -27,6 +27,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import { usePaystackPayment } from "react-paystack";
 
 interface CheckoutModalProps {
 	isOpen: boolean;
@@ -58,26 +59,14 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	const [surveyPropertyDetails, setSurveyPropertyDetails] = useState<any>();
 	const [isCheckoutLoading, setIsCheckoutLoading] = useState<boolean>(false);
 
-	useEffect(() => {
-		const fetchSurveyProperyDetails = async () => {
-			setIsCheckoutLoading(true);
-			try {
-				const res = await getSurveyPropertyDetails(surveyId);
-				if (res) {
-					toast.success("Successfully retrieved survey properties");
-					setSurveyPropertyDetails(res);
-				}
-			} catch (err) {
-				setIsCheckoutLoading(false);
-				console.error("Error fetching surveys:", err);
-			} finally {
-				setIsCheckoutLoading(false);
-			}
-		};
-		if (isOpen) {
-			fetchSurveyProperyDetails();
-		}
-	}, [isOpen]);
+	const [editingProperty, setEditingProperty] = useState<SurveyProperty | null>(null);
+	const [editedValue, setEditedValue] = useState<string>("");
+	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const [estimatedBill, setEstimatedBill] = useState(0);
+	const [estimatedAskCoins, setEstimatedAskCoins] = useState(0);
+	const { loggedInUser } = useUser();
+	const balance = loggedInUser?.wallet || 0;
+	const askCoins = loggedInUser?.ask_coins || 0;
 
 	const initialSurveyProperties: SurveyProperty[] = [
 		{
@@ -113,25 +102,39 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	];
 
 	const [surveyProperties, setSurveyProperties] = useState<SurveyProperty[]>(initialSurveyProperties);
-	const [editingProperty, setEditingProperty] = useState<SurveyProperty | null>(null);
-	const [editedValue, setEditedValue] = useState<string>("");
-	const [isLoading, setIsLoading] = useState<boolean>(false);
-	const [estimatedBill, setEstimatedBill] = useState(0);
-	const [estimatedAskCoins, setEstimatedAskCoins] = useState(0);
+
+	useEffect(() => {
+		const fetchSurveyProperyDetails = async () => {
+			setIsCheckoutLoading(true);
+			try {
+				const res = await getSurveyPropertyDetails(surveyId);
+				if (res) {
+					toast.success("Successfully retrieved survey properties");
+					setSurveyPropertyDetails(res);
+				}
+			} catch (err) {
+				setIsCheckoutLoading(false);
+				console.error("Error fetching surveys:", err);
+			} finally {
+				setIsCheckoutLoading(false);
+			}
+		};
+		if (isOpen) {
+			fetchSurveyProperyDetails();
+		}
+	}, [isOpen]);
 
 	useEffect(() => {
 		const getEstimatedBill = () => {
 			const expectedBill =
-				surveyPropertyDetails?.sample_needed *
-				calculateAmountCost(surveyPropertyDetails?.question_range) *
-				100;
+				surveyPropertyDetails?.sample_needed * calculateAmountCost(surveyPropertyDetails?.question_range);
 			setEstimatedBill(expectedBill);
 			const expectedAskCoins =
 				surveyPropertyDetails?.sample_needed * calculateAskCoinsCost(surveyPropertyDetails?.question_range);
 			setEstimatedAskCoins(expectedAskCoins);
 		};
 		getEstimatedBill();
-	}, [numberOfQuestions]);
+	}, [surveyPropertyDetails]);
 
 	const handleEditClick = (prop: SurveyProperty) => {
 		setEditingProperty(prop);
@@ -417,9 +420,28 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 		onClose();
 	};
 
-	const { loggedInUser } = useUser();
-	const balance = loggedInUser?.wallet || 0;
-	const askCoins = loggedInUser?.ask_coins || 0;
+	const payStackPublicKey = process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY || "";
+
+	const config = {
+		reference: new Date().getTime().toString(),
+		email: loggedInUser?.email,
+		amount: estimatedBill * 100,
+		publicKey: payStackPublicKey,
+	};
+
+	// Initialize the hook
+	const initializePayment = usePaystackPayment(config);
+
+	const handlePayment = () => {
+		initializePayment({
+			onSuccess: (response: any) => {
+				toast.success(`Payment Successful!: ${response}`);
+			},
+			onClose: () => {
+				console.log("Payment closed");
+			},
+		});
+	};
 
 	return (
 		<>
@@ -524,6 +546,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 										<Button
 											type="button"
 											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
+											onClick={() => handlePayment()}
 										>
 											Add money to wallet
 										</Button>
