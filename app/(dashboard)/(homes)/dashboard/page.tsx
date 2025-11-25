@@ -150,7 +150,7 @@ export default function DashboardPage() {
 									<Button
 										type="button"
 										className={cn(
-											"bg-transparent border border-primary hover:bg-primary/20  text-primary rounded-lg p-5"
+											"bg-transparent border border-primary hover:bg-primary/20 hover:border-none  text-primary rounded-lg p-5"
 										)}
 										onClick={() => router.push("/profile")}
 									>
@@ -237,11 +237,7 @@ export default function DashboardPage() {
 							<div className="">
 								<Table>
 									<TableBody className="flex flex-col gap-y-5 bg-background ">
-										{!surveys || surveys.length < 1 ? (
-											<div className="flex items-center w-full justify-center mt-[10%]">
-												<NoActiveSurveySVG />
-											</div>
-										) : (
+										{surveys && surveys.length > 1 ? (
 											surveys.map((survey, index) => (
 												<TableRow
 													className="bg-card rounded-lg w-full py-4 flex items-center justify-start gap-5 relative cursor-pointer"
@@ -334,6 +330,10 @@ export default function DashboardPage() {
 													</TableCell>
 												</TableRow>
 											))
+										) : (
+											<div className="flex items-center w-full justify-center mt-[10%]">
+												<NoActiveSurveySVG />
+											</div>
 										)}
 									</TableBody>
 								</Table>

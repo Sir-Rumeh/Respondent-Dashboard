@@ -28,7 +28,28 @@ export function getPriceForQuestions(numberOfQuestions: number) {
 	}
 }
 
-// export function getQuestionRange(upperLimit) {
+export function getPricePerQuestion(questionRange: any) {
+	switch (questionRange) {
+		case "1 – 5":
+			return 250;
+		case "6 – 10":
+			return 375;
+		case "11 – 15":
+			return 500;
+		case "16 – 20":
+			return 500;
+		case "21 – 30":
+			return 650;
+		case "31 – 40":
+			return 800;
+		case "41 – 50":
+			return 1000;
+		default:
+			return 0;
+	}
+}
+
+// export function getQuestionRange(upperLimit: string) {
 // 	switch (parseInt(upperLimit)) {
 // 		case 5:
 // 			return "1 – 5";
@@ -48,6 +69,56 @@ export function getPriceForQuestions(numberOfQuestions: number) {
 // 			return "";
 // 	}
 // }
+
+export function calculateAmountCost(inputNumber: number): number {
+	// Ensure the input is a non-negative integer
+	const num = Math.max(0, Math.floor(inputNumber));
+
+	if (num >= 1 && num <= 5) {
+		return 250;
+	} else if (num >= 6 && num <= 10) {
+		return 375;
+	} else if (num >= 11 && num <= 20) {
+		return 500;
+	} else if (num >= 21 && num <= 30) {
+		return 650;
+	} else if (num >= 31 && num <= 40) {
+		return 800;
+	} else if (num >= 41 && num <= 50) {
+		return 1000;
+	} else if (num > 50) {
+		// Cost caps at the max tier
+		return 1000;
+	} else {
+		// Handle input less than 1 (num is 0)
+		return 0;
+	}
+}
+
+export function calculateAskCoinsCost(inputNumber: number): number {
+	// Ensure the input is a non-negative integer
+	const num = Math.max(0, Math.floor(inputNumber));
+
+	if (num >= 1 && num <= 5) {
+		return 50;
+	} else if (num >= 6 && num <= 10) {
+		return 75;
+	} else if (num >= 11 && num <= 20) {
+		return 100;
+	} else if (num >= 21 && num <= 30) {
+		return 125;
+	} else if (num >= 31 && num <= 40) {
+		return 150;
+	} else if (num >= 41 && num <= 50) {
+		return 200;
+	} else if (num > 50) {
+		// Assume cost caps at the max tier (50 points)
+		return 200;
+	} else {
+		// Handle input less than 1 (i.e., num is 0 after Math.max)
+		return 0;
+	}
+}
 
 // export function getAccurateQuestionRange(upperLimit, questionLength) {
 // 	const choosenQuestionRange = getQuestionRange(upperLimit);

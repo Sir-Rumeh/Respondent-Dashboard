@@ -21,7 +21,7 @@ import {
 } from "@/config/survey-actions";
 import { useUser } from "@/contexts/UserContext";
 import { ageGroupOptions, educationOptions, monthlyIncomeOptions, statesOfNigeria } from "@/utils/constants";
-import { getPriceForQuestions } from "@/utils/questionRange";
+import { calculateAmountCost, calculateAskCoinsCost, getPriceForQuestions } from "@/utils/questionRange";
 import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -65,7 +65,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 				const res = await getSurveyPropertyDetails(surveyId);
 				if (res) {
 					toast.success("Successfully retrieved survey properties");
-					setSurveyPropertyDetails(res.data);
+					setSurveyPropertyDetails(res);
 				}
 			} catch (err) {
 				setIsCheckoutLoading(false);
@@ -117,11 +117,18 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	const [editedValue, setEditedValue] = useState<string>("");
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [estimatedBill, setEstimatedBill] = useState(0);
+	const [estimatedAskCoins, setEstimatedAskCoins] = useState(0);
 
 	useEffect(() => {
 		const getEstimatedBill = () => {
-			const expectedBill = getPriceForQuestions(numberOfQuestions);
+			const expectedBill =
+				surveyPropertyDetails?.sample_needed *
+				calculateAmountCost(surveyPropertyDetails?.question_range) *
+				100;
 			setEstimatedBill(expectedBill);
+			const expectedAskCoins =
+				surveyPropertyDetails?.sample_needed * calculateAskCoinsCost(surveyPropertyDetails?.question_range);
+			setEstimatedAskCoins(expectedAskCoins);
 		};
 		getEstimatedBill();
 	}, [numberOfQuestions]);
@@ -412,6 +419,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 
 	const { loggedInUser } = useUser();
 	const balance = loggedInUser?.wallet || 0;
+	const askCoins = loggedInUser?.ask_coins || 0;
 
 	return (
 		<>
@@ -498,11 +506,12 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 										</TableBody>
 									</Table>
 
-									<div className="w-full mt-4 flex items-center justify-end">
+									<div className="w-full mt-4 flex items-end justify-end space-y-2 flex-col">
 										<p className="text-xl font-bold">Estimated Bill: N{estimatedBill}</p>
+										<p className="text-md">Estimated Ask Coins: {estimatedAskCoins}</p>
 									</div>
 
-									{balance < estimatedBill && (
+									{balance < estimatedBill && askCoins < estimatedAskCoins && (
 										<div className="w-full mt-4 flex items-center justify-center">
 											<p className="text-xl font-bold text-center text-red-400">
 												Insufficient Fund
@@ -511,7 +520,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 									)}
 								</div>
 								<div className="w-full mt-2">
-									{balance < estimatedBill ? (
+									{balance < estimatedBill && askCoins < estimatedAskCoins ? (
 										<Button
 											type="button"
 											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
@@ -523,7 +532,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 											type="submit"
 											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
 										>
-											Make Payment
+											Make Payment / Fund Survey
 										</Button>
 									)}
 								</div>

@@ -17,6 +17,7 @@ interface LoggedInUser {
 	responses: number;
 	redeemable: number;
 	wallet: number;
+	ask_coins: number;
 	points: number;
 	state: string;
 	lga: string;
