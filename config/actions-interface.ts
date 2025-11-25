@@ -16,6 +16,7 @@ interface AgentLoginInterface {
 }
 interface CreateSurveyInterface {
 	name: string;
+	intro: string;
 	respondent_type: string;
 	respondent_incentive_amount: number;
 	sample_needed: number;

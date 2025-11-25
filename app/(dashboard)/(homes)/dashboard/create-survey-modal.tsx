@@ -21,6 +21,7 @@ interface CreateSurveyModalProps {
 
 type FormValues = {
 	surveyName: string;
+	surveyIntro: string;
 	numberOfRespondents: number;
 	administrationOption: string | any;
 	incentiveAmount: number;
@@ -41,6 +42,7 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 	const handleConductSurvey = async (data: FormValues) => {
 		const payload = {
 			name: data.surveyName,
+			intro: data.surveyIntro,
 			respondent_type:
 				data.administrationOption?.trim().toLocaleLowerCase() ===
 				"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
@@ -94,10 +96,26 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 								{...register("surveyName", { required: "Survey Name is required" })}
 								id="surveyName"
 								placeholder="Enter survey name"
-								className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+								className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md shadow-none! ring-0!"
 							/>
 							{errors.surveyName && (
 								<p className="text-red-500 text-sm">{errors.surveyName.message}</p>
+							)}
+						</div>
+
+						<div className="w-full">
+							<Label htmlFor="basicInput" className="text-black dark:text-white mb-2">
+								Survey Intro
+							</Label>
+							<Input
+								type="text"
+								{...register("surveyIntro", { required: "Survey Intro is required" })}
+								id="surveyIntro"
+								placeholder="Enter survey intro"
+								className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md shadow-none! ring-0!"
+							/>
+							{errors.surveyIntro && (
+								<p className="text-red-500 text-sm">{errors.surveyIntro.message}</p>
 							)}
 						</div>
 
@@ -112,7 +130,7 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 								})}
 								id="numberOfRespondents"
 								placeholder="Enter here"
-								className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+								className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md shadow-none! ring-0!"
 							/>
 							{errors.numberOfRespondents && (
 								<p className="text-red-500 text-sm">{errors.numberOfRespondents.message}</p>
@@ -130,7 +148,7 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 									{...register("administrationOption", {
 										required: "Please choose administration option",
 									})}
-									className="!shadow-none !ring-0 !focus:ring-0 rounded-[50rem] peer w-4 h-4 text-primary bg-primary/50 border-primary/50 focus:primary/50 dark:focus:primary/50 dark:ring-offset-primary/50 focus:ring-2 dark:bg-primary/50 dark:border-primary/50 accent-primary cursor-pointer"
+									className="shadow-none! ring-0! !focus:ring-0 rounded-[50rem] peer w-4 h-4 text-primary bg-primary/50 border-primary/50 focus:primary/50 dark:focus:primary/50 dark:ring-offset-primary/50 focus:ring-2 dark:bg-primary/50 dark:border-primary/50 accent-primary cursor-pointer"
 									name="administrationOption"
 									id="administrationOption1"
 									defaultChecked
@@ -147,7 +165,7 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 									{...register("administrationOption", {
 										required: "Please choose administration option",
 									})}
-									className="!shadow-none !ring-0 !focus:ring-0 rounded-[50rem] peer w-4 h-4 text-primary bg-primary/50 border-primary/50 focus:primary/50 dark:focus:primary/50 dark:ring-offset-primary/50 focus:ring-2 dark:bg-primary/50 dark:border-primary/50 accent-primary cursor-pointer"
+									className="shadow-none! ring-0! !focus:ring-0 rounded-[50rem] peer w-4 h-4 text-primary bg-primary/50 border-primary/50 focus:primary/50 dark:focus:primary/50 dark:ring-offset-primary/50 focus:ring-2 dark:bg-primary/50 dark:border-primary/50 accent-primary cursor-pointer"
 									name="administrationOption"
 									id="administrationOption2"
 									value="Will Recruit Respondents and Administer Survey to them"
@@ -173,7 +191,7 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 									})}
 									id="incentiveAmount"
 									placeholder="Enter amount"
-									className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+									className="border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md shadow-none! ring-0!"
 								/>
 								{errors.incentiveAmount && (
 									<p className="text-red-500 text-sm">{errors.incentiveAmount.message}</p>
