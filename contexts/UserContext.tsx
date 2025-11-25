@@ -42,6 +42,8 @@ interface LoggedInUser {
 interface UserContextType {
 	loggedInUser: LoggedInUser | null;
 	setLoggedInUser: (user: LoggedInUser | null) => void;
+	loadingUser: boolean;
+	setLoadingUser: React.Dispatch<React.SetStateAction<boolean>>;
 	clearLoggedInUser: () => void;
 }
 
@@ -50,9 +52,11 @@ const baseUrl = process.env.NEXT_PUBLIC_SERVER_BASE_URL;
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
 	const [loggedInUser, setLoggedInUser] = useState<LoggedInUser | null>(null);
+	const [loadingUser, setLoadingUser] = useState(false);
 	const { data: session } = useSession();
 
 	useEffect(() => {
+		setLoadingUser(true);
 		const fetchUser = async () => {
 			try {
 				const userResponse = await axios.get(`${baseUrl}/api/user`, {
@@ -67,12 +71,15 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 			}
 		};
 		fetchUser();
+		setLoadingUser(false);
 	}, []);
 
 	const clearLoggedInUser = () => setLoggedInUser(null);
 
 	return (
-		<UserContext.Provider value={{ loggedInUser, setLoggedInUser, clearLoggedInUser }}>
+		<UserContext.Provider
+			value={{ loggedInUser, setLoggedInUser, clearLoggedInUser, loadingUser, setLoadingUser }}
+		>
 			{children}
 		</UserContext.Provider>
 	);
