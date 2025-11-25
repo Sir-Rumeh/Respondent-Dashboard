@@ -63,6 +63,7 @@ const CreateSurveyPage = () => {
 	const surveyId = parseInt(id || "");
 	const [surveyTitle, setSurveyTitle] = useState();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const [isPreview, setIsPreview] = useState<boolean>(false);
 	const [surveyDetails, setSurveyDetails] = useState<any>();
 	const [category, setCategory] = useState<string>("");
 	const [addToSurveyloadingStates, setAddToSurveyloadingStates] = useState<{ [key: number]: boolean }>({});
@@ -355,7 +356,8 @@ const CreateSurveyPage = () => {
 					<div className="flex items-center gap-4">
 						<Button
 							variant="outline"
-							className="flex items-center gap-2 border border-primary/20 hover:bg-primary/20 text-white rounded-lg p-5 text-md"
+							className="flex items-center gap-2 border hover:bg-primary/20 text-white rounded-lg p-5 text-md border-card hover:border-white"
+							onClick={() => setIsPreview(true)}
 						>
 							Preview
 						</Button>
@@ -375,7 +377,7 @@ const CreateSurveyPage = () => {
 				</div>
 
 				{/* Questions Section */}
-				<div className="flex-1 overflow-auto w-full">
+				<div className={`flex-1 overflow-auto w-full`}>
 					<Card className="py-6 px-8 rounded-bl-lg wounded-br-lg rounded-tl-none rounded-tr-none shadow-md bg-white w-full">
 						{/* Intro Section */}
 						<CardContent className="p-1 mb-6">
@@ -401,6 +403,7 @@ const CreateSurveyPage = () => {
 												}
 												className="border border-gray-400 mt-1 !shadow-none !ring-0"
 												placeholder="Enter Section Name"
+												// disabled={isPreview}
 											/>
 										</div>
 
@@ -454,6 +457,7 @@ const CreateSurveyPage = () => {
 																)
 															}
 															className="border border-gray-400 h-12 !shadow-none !ring-0"
+															// disabled={isPreview}
 														/>
 													</div>
 													{/* Survey Answer Section */}
@@ -596,15 +600,6 @@ const CreateSurveyPage = () => {
 																	</>
 																)}
 															</Button>
-															{/* <Button
-																onClick={() =>
-																	handleDeleteQuestion(question.id)
-																}
-																variant="outline"
-																className="flex items-center gap-2 border-primary text-primary hover:bg-primary hover:border-none"
-															>
-																<Trash2 className="h-4 w-4" /> Delete
-															</Button> */}
 
 															<Button
 																onClick={() =>
