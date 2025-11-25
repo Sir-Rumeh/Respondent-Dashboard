@@ -150,3 +150,27 @@ export const editSurveyEducation = async (payload: EditSurveyEducationInterface)
 		throw error;
 	}
 };
+
+export const fundSurvey = async (payload: any): Promise<any> => {
+	const url = "/api/fund-survey";
+
+	//   "/api/submit-survey"
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
+		return response;
+	} catch (error) {
+		console.error("Failed to fund survey:", error);
+		throw error;
+	}
+};
+
+export const sendSurvey = async (payload: any): Promise<any> => {
+	const url = "/api/submit-survey";
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
+		return response;
+	} catch (error) {
+		console.error("Failed to submit survey:", error);
+		throw error;
+	}
+};

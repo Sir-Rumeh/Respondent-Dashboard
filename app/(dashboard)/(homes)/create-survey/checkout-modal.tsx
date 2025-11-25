@@ -17,7 +17,9 @@ import {
 	editSurveyMonthlyIncome,
 	editSurveySettlement,
 	editSurveyState,
+	fundSurvey,
 	getSurveyPropertyDetails,
+	sendSurvey,
 } from "@/config/survey-actions";
 import { useUser } from "@/contexts/UserContext";
 import { ageGroupOptions, educationOptions, monthlyIncomeOptions, statesOfNigeria } from "@/utils/constants";
@@ -58,7 +60,6 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	} = useForm<FormValues>();
 	const [surveyPropertyDetails, setSurveyPropertyDetails] = useState<any>();
 	const [isCheckoutLoading, setIsCheckoutLoading] = useState<boolean>(false);
-
 	const [editingProperty, setEditingProperty] = useState<SurveyProperty | null>(null);
 	const [editedValue, setEditedValue] = useState<string>("");
 	const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -434,8 +435,28 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 
 	const handlePayment = () => {
 		initializePayment({
-			onSuccess: (response: any) => {
-				toast.success(`Payment Successful!: ${response}`);
+			onSuccess: async (reference: any) => {
+				toast.success(`Payment Successful!: ${reference}`);
+				try {
+					const data = {
+						survey_id: surveyId,
+						reference: reference?.reference,
+						amount: `${estimatedBill}`,
+					};
+					await fundSurvey(data);
+					const res = await sendSurvey({
+						data: { survey_id: localStorage.surveyId },
+					});
+					if (res) {
+						toast.success("Survey funded and submitted successfully!");
+						router.push("/dashboard");
+					} else if (!res) {
+						toast.error(`Failed to submit survey!`);
+					}
+				} catch (error) {
+					console.log(error);
+					toast.error(`Something went wrong!: ${error}`);
+				}
 			},
 			onClose: () => {
 				console.log("Payment closed");
