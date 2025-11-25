@@ -34,6 +34,8 @@ import { getLoggedInUser } from "@/config/auth-actions";
 import { getUserSurveys } from "@/config/survey-actions";
 import DashboardSkeleton from "../../components/dashboard-skeleton-loader";
 import { useLoading } from "@/contexts/LoadingContext";
+import AccountConnectedIcon from "@/public/assets/svgs/AccountConnectedIcon";
+import ConnectAccountIcon from "@/public/assets/svgs/ConnectAccountIcon";
 
 // export const metadata: Metadata = {
 // 	title: "SurveyPlus Sponsors Dashboard",
@@ -88,6 +90,7 @@ const getProgressBarColor = (responses: number, neededResponse: number) => {
 
 export default function DashboardPage() {
 	const [loading, setLoading] = useState(false);
+	const [accountConnected, setAccountConnected] = useState(false);
 	const { loggedInUser, loadingUser } = useUser();
 	const { loading: appLoading } = useLoading();
 	const username = `${loggedInUser?.firstname + " " + loggedInUser?.lastname}`;
@@ -131,9 +134,17 @@ export default function DashboardPage() {
 			) : (
 				<div className="bg-background min-h-screen px-6 xl:px-8 ">
 					<div className="flex flex-col">
-						<div className="w-full rounded-lg shadow-sm border border-primary/50 mt-6 bg-primary/6 px-8 py-4">
-							<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${username ?? ""}`}</h5>
-							<div className="flex justify-between items-center">
+						<div className="w-full space-y-2 rounded-lg shadow-sm border border-primary/50 mt-6 bg-primary/6 px-8 py-4">
+							<div className="flex justify-between w-full items-center ">
+								<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${
+									username ?? ""
+								}`}</h5>
+								<div className="flex flex-col items-end justify-between">
+									<p className="text-base opacity-80">Available ask coin:</p>
+									<p className="text-md font-bold">5000</p>
+								</div>
+							</div>
+							<div className="flex justify-between items-center ">
 								<div className="flex flex-col gap-1">
 									<p>
 										User Entity:{" "}
@@ -146,7 +157,7 @@ export default function DashboardPage() {
 										<span className="font-semibold">{loggedInUser?.email ?? ""}</span>{" "}
 									</p>
 								</div>
-								<div className="flex flex-col">
+								<div className="flex items-center gap-4">
 									<Button
 										type="button"
 										className={cn(
@@ -157,6 +168,24 @@ export default function DashboardPage() {
 										<Edit />
 										Edit Details
 									</Button>
+
+									{accountConnected ? (
+										<span className="flex items-center text-primary gap-1">
+											{" "}
+											<AccountConnectedIcon /> Connected
+										</span>
+									) : (
+										<Button
+											type="button"
+											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-10 py-5 rounded-lg"
+											onClick={() => {
+												setAccountConnected(true);
+											}}
+										>
+											<ConnectAccountIcon className="animate-spin h-4.5 w-4.5 mr-2" />
+											{isLoading ? <>Connecting Account...</> : <>Connect Account</>}
+										</Button>
+									)}
 								</div>
 							</div>
 						</div>
@@ -165,11 +194,11 @@ export default function DashboardPage() {
 								onClick={() => setIsCreateSurveyModal(true)}
 								className="bg-foreground rounded-3xl relative cursor-pointer active:scale-[.95]  transition-all disabled:pointer-events-none"
 							>
-								<CardContent className="flex flex-col items-center justify-center min-w-[220px] h-[100%]">
+								<CardContent className="flex flex-col items-center justify-center min-w-[220px] h-full">
 									<CardTitle className="text-2xl font-bold text-input mt-2">
-										<Plus className="h-6 w-6 text-input" />
+										<Plus className="h-6 w-6 dark:text-input text-white" />
 									</CardTitle>
-									<CardDescription className=" text-input font-bold px-4 ">
+									<CardDescription className="dark:text-input font-bold px-4  text-white">
 										Create Survey
 									</CardDescription>
 								</CardContent>
