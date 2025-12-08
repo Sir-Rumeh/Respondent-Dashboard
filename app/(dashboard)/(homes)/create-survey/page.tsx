@@ -499,6 +499,15 @@ const CreateSurveyPage = () => {
 																						type="radio"
 																						name={`radio-${question.id}`}
 																						className="h-4 w-4 text-primary focus:ring-primary border-gray-300 accent-primary cursor-pointer"
+																						onChange={(
+																							e
+																						) =>
+																							handleQuestionChange(
+																								question.id,
+																								"answerText",
+																								option
+																							)
+																						}
 																					/>
 																				)}
 																				{question.type ===
@@ -506,12 +515,30 @@ const CreateSurveyPage = () => {
 																					<input
 																						type="checkbox"
 																						className="h-4 w-4 text-primary focus:ring-primary rounded border-gray-300 accent-primary cursor-pointer"
+																						onChange={(
+																							e
+																						) =>
+																							handleQuestionChange(
+																								question.id,
+																								"answerText",
+																								option
+																							)
+																						}
 																					/>
 																				)}
 																				{question.type ===
 																					"Dropdown" && (
 																					<SelectPrimitive.Icon
 																						asChild
+																						onChange={(
+																							e
+																						) =>
+																							handleQuestionChange(
+																								question.id,
+																								"answerText",
+																								option
+																							)
+																						}
 																					>
 																						<ChevronDownIcon className="size-4 text-primary" />
 																					</SelectPrimitive.Icon>
