@@ -16,13 +16,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { updateLocation, updateSponsorType } from "@/config/profile-actions";
+import { updateLocation, updatePhoneNumber, updateSponsorType } from "@/config/profile-actions";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 
 const ViewProfileSidebar = () => {
 	const [isEditingSponsorType, setIsEditingSponsorType] = useState<boolean>(false);
 	const [isEditingLocation, setIsEditingLocation] = useState<boolean>(false);
+	const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState<boolean>(false);
 	const { loggedInUser } = useUser();
 	const [loading, setLoading] = useState<boolean>(false);
 	const form = useForm<z.infer<typeof updateProfileSchema>>({
@@ -32,22 +33,27 @@ const ViewProfileSidebar = () => {
 			sponsorType: loggedInUser?.sponsor_type || "",
 			email: loggedInUser?.email || "",
 			number: loggedInUser?.phone_number || "",
-			state: loggedInUser?.state,
-			lga: loggedInUser?.lga,
+			state: loggedInUser?.state || "",
+			lga: loggedInUser?.lga || "",
 		},
 	});
 
 	const onSubmit = async (values: z.infer<typeof updateProfileSchema>) => {
+		console.log("hello");
 		try {
 			setLoading(true);
 			const updateSponsorTypeRes = await updateSponsorType({ sponsor_type: values.sponsorType });
 			const updateLocationRes = await updateLocation({ state: values.state, lga: values.lga });
+			const updatePhoneNumberRes = await updatePhoneNumber({ phone_number: values.number });
 			setLoading(false);
 			if (updateSponsorTypeRes) {
 				toast.success("Sponsor type updated successfully!");
 			}
 			if (updateLocationRes) {
 				toast.success("Location updated successfully!");
+			}
+			if (updatePhoneNumberRes) {
+				toast.success("Phone number updated successfully!");
 			}
 		} catch (error) {
 			setLoading(false);
@@ -230,16 +236,56 @@ const ViewProfileSidebar = () => {
 														>
 															Phone Number:
 														</Label>
-														<Input
-															name="number"
-															type="tel"
-															id="number"
-															value={` ${loggedInUser?.phone_number}`}
-															placeholder="Enter phone number"
-															disabled
-															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
-														/>
+
+														{isEditingPhoneNumber ? (
+															<FormField
+																control={form.control}
+																name="number"
+																render={({ field }) => (
+																	<FormItem>
+																		<FormControl>
+																			<Input
+																				name="number"
+																				type="tel"
+																				id="number"
+																				onChange={
+																					field.onChange
+																				}
+																				value={field.value}
+																				placeholder="Enter phone number"
+																				className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+																			/>
+																		</FormControl>
+																		<FormMessage />
+																	</FormItem>
+																)}
+															/>
+														) : (
+															<Input
+																name="number"
+																type="tel"
+																id="number"
+																value={` ${loggedInUser?.phone_number}`}
+																placeholder="Enter phone number"
+																disabled={!isEditingPhoneNumber}
+																className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+															/>
+														)}
 													</div>
+													<button
+														onClick={() =>
+															setIsEditingPhoneNumber(
+																!isEditingPhoneNumber
+															)
+														}
+														className="cursor-pointer absolute top-[40%] -right-10"
+													>
+														{isEditingPhoneNumber ? (
+															<SaveOff />
+														) : (
+															<EditIcon />
+														)}
+													</button>
 												</div>
 												<div className="w-full max-w-xl relative">
 													<div className="mb-5">

@@ -89,12 +89,12 @@ export const formSchema = z.object({
 });
 
 export const updateProfileSchema = z.object({
-	name: z.string().min(1, "Name is required"),
-	sponsorType: z.string().min(1, "Sponsor type is required"),
-	email: z.string().email("Invalid email"),
-	number: z.string().min(10, "Phone number is required"),
-	state: z.string().min(1, "State is required"),
-	lga: z.string().min(1, "Lga is required"),
+	name: z.string().min(0, "Name is required"),
+	sponsorType: z.string().min(0, "Sponsor type is required"),
+	email: z.string().min(0, "Invalid email"),
+	number: z.string().min(0, "Phone number is required"),
+	state: z.string().min(0, "State is required"),
+	lga: z.string().min(0, "Lga is required"),
 });
 
 export type FormSchemaType = z.infer<typeof formSchema>;

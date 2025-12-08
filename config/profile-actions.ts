@@ -35,3 +35,13 @@ export const updateLocation = async (payload: any): Promise<any> => {
 		throw error;
 	}
 };
+export const updatePhoneNumber = async (payload: any): Promise<any> => {
+	const url = "/api/add-phone-number";
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
+		return response;
+	} catch (error) {
+		console.error("Failed to update phone number:", error);
+		throw error;
+	}
+};
