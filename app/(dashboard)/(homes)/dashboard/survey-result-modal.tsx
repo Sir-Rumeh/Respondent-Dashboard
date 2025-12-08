@@ -16,6 +16,7 @@ import LoadingSkeleton from "@/components/loading-skeleton";
 import RespondentsCard from "./respondents";
 import PieChartComponent from "./survey-pie-chart";
 import { getSurveyAnalysis, getSurveyRespondents, viewSurveyDetails } from "@/config/survey-actions";
+import { Button } from "@/components/ui/button";
 
 interface SurveyResultModalProps {
 	isOpen: boolean;
@@ -31,15 +32,13 @@ const SurveyResultModal: React.FC<SurveyResultModalProps> = ({ isOpen, onClose, 
 	useEffect(() => {
 		if (!isOpen) return;
 		setIsLoading(true);
-
 		const fetchSurveyDetails = async () => {
 			const formData = new FormData();
-			formData.append("survey_id", "1");
+			formData.append("survey_id", surveyId.toString());
 			try {
-				const resr = await getSurveyAnalysis(formData);
-				const res = await viewSurveyDetails(1);
-				// const res = await viewSurveyDetails(surveyId);
-				setSurveyDetails(res.data);
+				const surveyAnalysis = await getSurveyAnalysis(formData);
+				const surveyDetails = await viewSurveyDetails(surveyId);
+				setSurveyDetails(surveyDetails.data);
 			} catch (err) {
 				console.error("Error fetching surveys:", err);
 			} finally {
@@ -115,6 +114,17 @@ const SurveyResultModal: React.FC<SurveyResultModalProps> = ({ isOpen, onClose, 
 							</div>
 						</section>
 					</section>
+					<div className="w-full flex items-center justify-center">
+						<Button
+							type="button"
+							className="mt-6 bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 rounded-sm"
+							onClick={() => {
+								window.location.href = `https://api.getsurveyplus.com/api/export-survey-question?survey_id=${surveyId}`;
+							}}
+						>
+							Export
+						</Button>
+					</div>
 				</DialogContent>
 			</Dialog>
 		</>

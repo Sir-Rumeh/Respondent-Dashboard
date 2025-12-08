@@ -304,8 +304,16 @@ export default function DashboardPage() {
 																</button>
 															</span>
 															<span className="font-normal text-xs">
-																Created on {survey.created} | Modified{" "}
-																{survey.modified}
+																Created on{" "}
+																{survey.created &&
+																	new Date(survey.created)
+																		.toISOString()
+																		.split("T")[0]}{" "}
+																| Modified{" "}
+																{survey.modified &&
+																	new Date(survey.modified)
+																		.toISOString()
+																		.split("T")[0]}
 															</span>
 														</div>
 													</TableCell>

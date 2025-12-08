@@ -24,6 +24,7 @@ import {
 import { useUser } from "@/contexts/UserContext";
 import { ageGroupOptions, educationOptions, monthlyIncomeOptions, statesOfNigeria } from "@/utils/constants";
 import { calculateAmountCost, calculateAskCoinsCost, getPriceForQuestions } from "@/utils/questionRange";
+import axios from "axios";
 import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -433,7 +434,8 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 	// Initialize the hook
 	const initializePayment = usePaystackPayment(config);
 
-	const handlePayment = () => {
+	const handlePayment = (data: FormValues) => {
+		console.log(data);
 		initializePayment({
 			onSuccess: async (reference: any) => {
 				toast.success(`Payment Successful!: ${reference}`);
@@ -443,15 +445,56 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 						reference: reference?.reference,
 						amount: `${estimatedBill}`,
 					};
-					await fundSurvey(data);
-					const res = await sendSurvey({
-						data: { survey_id: localStorage.surveyId },
-					});
-					if (res) {
-						toast.success("Survey funded and submitted successfully!");
-						router.push("/dashboard");
-					} else if (!res) {
-						toast.error(`Failed to submit survey!`);
+
+					//     const response = await axios.get(
+					//       `https://api.paystack.co/transaction/verify/${reference}`,
+					//       {
+					//         headers: {
+					//           Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`, // Secret key only!
+					//           "Content-Type": "application/json",
+					//         },
+					//       }
+					//     );
+
+					//     const data = response.data;
+					//  amount: data.data.amount
+
+					const purePaystack = {
+						survey_id: surveyId,
+						payment_reference: reference?.reference,
+						use_points: false,
+					};
+					const partialPayment = {
+						survey_id: surveyId,
+						payment_reference: reference?.reference,
+						use_points: true,
+					};
+					const fullPoints = {
+						survey_id: surveyId,
+						payment_reference: reference?.reference,
+						use_points: true,
+					};
+
+					const isPurePaystack = balance >= estimatedBill;
+					const isPartialPayment = askCoins > 0 && balance < estimatedBill;
+					const isFullPoints = askCoins > 0 && balance <= 0;
+					const dataToSend = isPurePaystack
+						? purePaystack
+						: isPartialPayment
+						? partialPayment
+						: fullPoints;
+					const fund = await fundSurvey(dataToSend);
+					// const fund = await fundSurvey(data);
+					if (fund) {
+						const res = await sendSurvey({
+							data: { survey_id: localStorage.surveyId },
+						});
+						if (res) {
+							toast.success("Survey funded and submitted successfully!");
+							router.push("/dashboard");
+						} else if (!res) {
+							toast.error(`Failed to submit survey!`);
+						}
 					}
 				} catch (error) {
 					console.log(error);
@@ -482,18 +525,22 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 								</DialogTitle>
 							</DialogHeader>
 							<form
-								onSubmit={handleSubmit(handleMakePayment)}
+								onSubmit={handleSubmit(handlePayment)}
 								className="flex flex-col items-center gap-5 py-2"
 							>
 								<div className="w-full flex flex-col gap-1 space-y-2">
 									<h2 className="text-lg font-semibold text-gray-900">Survey Details</h2>
 									<div className="flex items-center space-x-2">
 										<p className=" text-gray-700 font-semibold">Survey name:</p>
-										<span className="text-gray-600">{surveyName}</span>
+										<span className="text-gray-600">
+											{surveyPropertyDetails?.survey_name}
+										</span>
 									</div>
 									<div className="flex items-center space-x-2">
 										<p className=" text-gray-700 font-semibold">Question limit:</p>
-										<span className="text-gray-600">5</span>
+										<span className="text-gray-600">
+											{surveyPropertyDetails?.question_range}
+										</span>
 									</div>
 								</div>
 
@@ -562,23 +609,20 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, surveyId
 										</div>
 									)}
 								</div>
-								<div className="w-full mt-2">
-									{balance < estimatedBill && askCoins < estimatedAskCoins ? (
-										<Button
-											type="button"
-											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
-											onClick={() => handlePayment()}
-										>
-											Add money to wallet
-										</Button>
-									) : (
-										<Button
-											type="submit"
-											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
-										>
-											Make Payment / Fund Survey
-										</Button>
-									)}
+								<div className="w-full mt-2 space-y-3">
+									{/* <Button
+										type="button"
+										className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
+										onClick={() => handlePayment()}
+									>
+										Add money to wallet
+									</Button> */}
+									<Button
+										type="submit"
+										className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 py-5 rounded-sm w-full"
+									>
+										Make Payment / Fund Survey
+									</Button>
 								</div>
 							</form>
 						</>

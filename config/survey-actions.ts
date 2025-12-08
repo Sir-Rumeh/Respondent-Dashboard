@@ -153,8 +153,8 @@ export const editSurveyEducation = async (payload: EditSurveyEducationInterface)
 };
 
 export const fundSurvey = async (payload: any): Promise<any> => {
-	const url = "/api/fund-survey";
-
+	// const url = "/api/fund-survey";
+	const url = "/v1/points/sponsor-survey-payment";
 	//   "/api/submit-survey"
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
