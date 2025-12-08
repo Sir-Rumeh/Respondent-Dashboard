@@ -51,7 +51,7 @@ export const getSurveyRespondents = async (id: number | string): Promise<any> =>
 	}
 };
 
-export const createSurvey = async (payload: CreateSurveyInterface): Promise<any> => {
+export const createSurvey = async (payload: any): Promise<any> => {
 	const url = "/api/add-survey";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
@@ -62,7 +62,8 @@ export const createSurvey = async (payload: CreateSurveyInterface): Promise<any>
 	}
 };
 
-export const addQuestionToSurvey = async (payload: AddSurveyQuestionsInterface): Promise<any> => {
+export const addQuestionToSurvey = async (payload: any): Promise<any> => {
+	// export const addQuestionToSurvey = async (payload: AddSurveyQuestionsInterface): Promise<any> => {
 	const url = "/api/add-questions";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
@@ -171,6 +172,17 @@ export const sendSurvey = async (payload: any): Promise<any> => {
 		return response;
 	} catch (error) {
 		console.error("Failed to submit survey:", error);
+		throw error;
+	}
+};
+
+export const getSurveyAnalysis = async (payload: any): Promise<any> => {
+	const url = "/api/view-analysis";
+	try {
+		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
+		return response;
+	} catch (error) {
+		console.error("Failed to get survey analysis:", error);
 		throw error;
 	}
 };

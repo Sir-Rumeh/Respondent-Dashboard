@@ -17,17 +17,17 @@ const AvatarUpload = ({ currentProfilePic }: { currentProfilePic: string }) => {
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const formData = new FormData();
 		const file = e.target.files?.[0];
 		if (file) {
 			const reader = new FileReader();
 			reader.onloadend = async () => {
 				const base64String = reader.result as string;
+				formData.append("profile_image", base64String);
 				setImagePreview(base64String);
 				try {
 					setIsLoading(true);
-					const res = await updateProfilePic({
-						profile_image: base64String,
-					});
+					const res = await updateProfilePic(formData);
 					setIsLoading(false);
 					if (res) {
 						toast.success("Profile picture updated successfully!");

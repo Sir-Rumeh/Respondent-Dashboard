@@ -15,7 +15,7 @@ import { House } from "lucide-react";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import RespondentsCard from "./respondents";
 import PieChartComponent from "./survey-pie-chart";
-import { getSurveyRespondents, viewSurveyDetails } from "@/config/survey-actions";
+import { getSurveyAnalysis, getSurveyRespondents, viewSurveyDetails } from "@/config/survey-actions";
 
 interface SurveyResultModalProps {
 	isOpen: boolean;
@@ -33,8 +33,12 @@ const SurveyResultModal: React.FC<SurveyResultModalProps> = ({ isOpen, onClose, 
 		setIsLoading(true);
 
 		const fetchSurveyDetails = async () => {
+			const formData = new FormData();
+			formData.append("survey_id", "1");
 			try {
-				const res = await viewSurveyDetails(surveyId);
+				const resr = await getSurveyAnalysis(formData);
+				const res = await viewSurveyDetails(1);
+				// const res = await viewSurveyDetails(surveyId);
 				setSurveyDetails(res.data);
 			} catch (err) {
 				console.error("Error fetching surveys:", err);
@@ -44,7 +48,7 @@ const SurveyResultModal: React.FC<SurveyResultModalProps> = ({ isOpen, onClose, 
 		};
 		const fetchSurveyRespondents = async () => {
 			try {
-				const res = await getSurveyRespondents(surveyId);
+				const res = await getSurveyRespondents(1);
 				setSurveyRespondents(res.data.users);
 			} catch (err) {
 				console.error("Error fetching surveys:", err);

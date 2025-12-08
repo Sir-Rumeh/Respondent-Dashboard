@@ -35,9 +35,11 @@ const RegisterForm = () => {
 	});
 
 	const handleRegisterFormSubmit = async (values: z.infer<typeof registerSchema>) => {
+		const formData = new FormData();
+		formData.append("email", values.email as string);
 		try {
 			setLoading(true);
-			const res = await verifyEmail(values);
+			const res = await verifyEmail(formData);
 			if (res) {
 				setLoading(false);
 				toast.success(res.message ?? "Verification email sent...");
@@ -125,9 +127,21 @@ const RegisterForm = () => {
 						<div className="mt-2 w-full flex items-center justify-center">
 							<LinkSentIcon />
 						</div>
-						<div className="mt-2 w-full flex flex-col gap-2 items-center justify-center">
+						<div className="mt-2 w-full flex flex-col gap-2 items-center justify-center space-y-3">
 							<h6>Verification Link sent to your email</h6>
-							<p className="text-lg">Click link to complete sign up</p>
+							<Button
+								type="submit"
+								className="w-full rounded-lg h-[52px] text-sm mt-2"
+								onClick={() => {
+									router.push(
+										`/auth/complete-registration?email=${encodeURIComponent(
+											form.getValues("email") as string
+										)}`
+									);
+								}}
+							>
+								Click link to complete sign up
+							</Button>
 						</div>
 					</DialogContent>
 				</Dialog>

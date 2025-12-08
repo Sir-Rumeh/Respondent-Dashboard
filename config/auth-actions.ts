@@ -3,7 +3,8 @@ import AxiosClient from "./axios-client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-export const verifyEmail = async (payload: VerifyEmailInterface): Promise<any> => {
+export const verifyEmail = async (payload: any): Promise<any> => {
+	// export const verifyEmail = async (payload: VerifyEmailInterface): Promise<any> => {
 	const url = "/api/resend-email-verification";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
@@ -14,7 +15,8 @@ export const verifyEmail = async (payload: VerifyEmailInterface): Promise<any> =
 	}
 };
 
-export const registerBusiness = async (payload: RegisterBusinessInterface): Promise<any> => {
+export const registerBusiness = async (payload: any): Promise<any> => {
+	// export const registerBusiness = async (payload: RegisterBusinessInterface): Promise<any> => {
 	const url = "/api/register-business";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);

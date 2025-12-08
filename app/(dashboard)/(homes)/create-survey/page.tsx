@@ -51,7 +51,7 @@ interface Question {
 }
 
 interface QuestionIdMap {
-	[localId: number]: number; // Maps local ID (key) to permanent DB ID (value)
+	[localId: number]: number;
 }
 
 const CreateSurveyPage = () => {
@@ -245,28 +245,27 @@ const CreateSurveyPage = () => {
 	};
 
 	const handleAddQuestionToSurvey = async (question: Question) => {
+		const formData = new FormData();
 		const questionsValid = handleValidateQuestion(questions, question.id);
 		if (!questionsValid) return;
 		const parentSection = sections.find((s) => s.id === question.sectionId);
 		const sectionName = parentSection ? parentSection.title : "";
-		const payload = {
-			question: question.questionText,
-			category,
-			question_type: question.type.toLowerCase().replace(/\s+/g, "_"),
-			options: question?.options?.join(",") || "",
-			survey_id: surveyId || 0,
-			screening_type: "",
-			section_name: sectionName,
-		};
+		formData.append("question", question.questionText);
+		formData.append("category", category);
+		formData.append("question_type", question.type.toLowerCase().replace(/\s+/g, "_"));
+		formData.append("options", question?.options?.join(",") || "");
+		formData.append("survey_id", surveyId.toString() || "0");
+		formData.append("screening_type", "0");
+		formData.append("section_name", sectionName);
 		setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: true }));
 		try {
-			const res = await addQuestionToSurvey(payload);
+			const res = await addQuestionToSurvey(formData);
 			if (res) {
 				setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
 				setAddedQuestionIds((prev) => [...prev, question.id]);
 				setQuestionDbIdMap((prev) => ({
 					...prev,
-					[question.id]: res.data.id,
+					[question.id]: res?.data?.id,
 				}));
 				toast.success("Question added successfully");
 			}
@@ -624,7 +623,7 @@ const CreateSurveyPage = () => {
 																) : (
 																	<>
 																		<Plus className="h-4 w-4" />
-																		Add to survey
+																		Add question to survey
 																	</>
 																)}
 															</Button>

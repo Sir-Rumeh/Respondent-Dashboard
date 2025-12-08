@@ -266,8 +266,8 @@ export default function DashboardPage() {
 							<div className="">
 								<Table>
 									<TableBody className="flex flex-col gap-y-5 bg-background ">
-										{surveys && surveys.length > 1 ? (
-											surveys.map((survey, index) => (
+										{surveys ? (
+											surveys?.map((survey, index) => (
 												<TableRow
 													className="bg-card rounded-lg w-full py-4 flex items-center justify-start gap-5 relative cursor-pointer"
 													key={index}

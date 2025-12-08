@@ -37,7 +37,7 @@ function CustomDropdown({
 				<SelectContent className="rounded-md bg-background">
 					{options?.map((option) => {
 						return (
-							<SelectItem className="cursor-pointer" value={option.value}>
+							<SelectItem key={option.label} className="cursor-pointer" value={option.value}>
 								{option.label}
 							</SelectItem>
 						);

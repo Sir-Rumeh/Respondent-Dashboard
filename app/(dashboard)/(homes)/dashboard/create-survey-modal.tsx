@@ -39,25 +39,44 @@ const CreateSurveyModal: React.FC<CreateSurveyModalProps> = ({ isOpen, onClose }
 
 	const adminOption = watch("administrationOption");
 
+	const formData = new FormData();
+
 	const handleConductSurvey = async (data: FormValues) => {
-		const payload = {
-			name: data.surveyName,
-			intro: data.surveyIntro,
-			respondent_type:
-				data.administrationOption?.trim().toLocaleLowerCase() ===
-				"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
-					? "unassigned"
-					: "assigned",
-			respondent_incentive_amount:
-				data.administrationOption?.trim().toLocaleLowerCase() ===
-				"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
-					? data.incentiveAmount
-					: 0,
-			sample_needed: data.numberOfRespondents,
-		};
+		// const payload = {
+		// 	name: data.surveyName,
+		// 	intro: data.surveyIntro,
+		// 	respondent_type:
+		// 		data.administrationOption?.trim().toLocaleLowerCase() ===
+		// 		"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
+		// 			? "unassigned"
+		// 			: "assigned",
+		// 	respondent_incentive_amount:
+		// 		data.administrationOption?.trim().toLocaleLowerCase() ===
+		// 		"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
+		// 			? data.incentiveAmount
+		// 			: 0,
+		// 	sample_needed: data.numberOfRespondents,
+		// };
+		const incentiveAmount =
+			data.administrationOption?.trim().toLocaleLowerCase() ===
+			"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
+				? data.incentiveAmount
+				: 0;
+		const respondentType =
+			data.administrationOption?.trim().toLocaleLowerCase() ===
+			"Will Recruit Respondents and Administer Survey to them".trim().toLocaleLowerCase()
+				? "unassigned"
+				: "assigned";
+
+		formData.append("name", data.surveyName);
+		formData.append("intro", data.surveyIntro);
+		formData.append("respondent_type", respondentType);
+		formData.append("respondent_incentive_amount", incentiveAmount.toString());
+		formData.append("sample_needed", data.numberOfRespondents.toString());
+
 		try {
 			setIsLoading(true);
-			const res = await createSurvey(payload);
+			const res = await createSurvey(formData);
 			if (res) {
 				setIsLoading(false);
 				toast.success(res.data.message ?? "Survey created successfully");

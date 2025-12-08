@@ -19,7 +19,7 @@ import { Eye, EyeOff, Loader2, LocateIcon, Lock, Mail, MapPin, Phone, Tag, User 
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { registerBusiness } from "@/config/auth-actions";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { lgasOfNigeria, sponsorTypes, statesOfNigeria } from "@/utils/constants";
 
@@ -34,13 +34,15 @@ const ConpleteRegistration = () => {
 	const [isPending, startTransition] = useTransition();
 	const { loading, setLoading } = useLoading();
 	const formRef = useRef<HTMLFormElement>(null);
+	const searchParams = useSearchParams();
+	const email = searchParams.get("email");
 
 	const form = useForm<z.infer<typeof completeRegisterSchema>>({
 		resolver: zodResolver(completeRegisterSchema),
 		defaultValues: {
 			name: "",
 			sponsorType: "",
-			email: "",
+			email: email || "",
 			phoneNumber: "",
 			state: "",
 			lga: "",
@@ -50,18 +52,18 @@ const ConpleteRegistration = () => {
 	});
 
 	const onSubmit = async (values: z.infer<typeof completeRegisterSchema>) => {
-		const payload = {
-			full_name: values.name,
-			email: values.email,
-			password: values.password,
-			phone: values.phoneNumber,
-			state: values.state,
-			sponsor_type: values.sponsorType,
-			lga: values.lga,
-		};
+		const formData = new FormData();
+		formData.append("full_name", values.name);
+		formData.append("email", values.email);
+		formData.append("phone", values.phoneNumber);
+		formData.append("state", values.state);
+		formData.append("lga", values.lga);
+		formData.append("sponsor_type", values.sponsorType);
+		formData.append("password", values.password);
+
 		try {
 			setLoading(true);
-			const res = await registerBusiness(payload);
+			const res = await registerBusiness(formData);
 			if (res) {
 				setLoading(false);
 				toast.success("Registration Successful");

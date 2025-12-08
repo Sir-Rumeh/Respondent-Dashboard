@@ -5,8 +5,8 @@ import { getSession } from "next-auth/react";
 const AxiosClient = axios.create({
 	baseURL: process.env.NEXT_PUBLIC_SERVER_BASE_URL,
 	headers: {
-		"Content-Type": "application/json",
-		Accept: "application/json",
+		// "Content-Type": "application/json",
+		// Accept: "application/json",
 	},
 });
 
@@ -51,7 +51,7 @@ AxiosClient.interceptors.response.use(
 			// dispatch(uiStopLoading());
 			// window.location.href = "/";
 		} else if (error?.response?.status === 404) {
-			toast.error(error?.response?.data?.error);
+			toast.error(error?.response?.data?.message ?? "Resource not found");
 			return Promise.reject(error);
 		} else if (error?.response?.status === 500) {
 			// dispatch(uiStopLoading());
