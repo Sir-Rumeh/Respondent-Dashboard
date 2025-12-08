@@ -50,4 +50,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 			clientSecret: process.env.GITHUB_CLIENT_SECRET,
 		}),
 	],
+	callbacks: {
+		async jwt({ token, account, profile }) {
+			if (account && profile) {
+				token.accessToken = account.access_token;
+				token.id = profile.sub;
+			}
+			return token;
+		},
+	},
 });

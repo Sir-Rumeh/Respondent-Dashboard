@@ -35,42 +35,9 @@ const SocialLogin = () => {
 		console.error("Google Sign-In failed.");
 	};
 
-	// 3. Initialize the Google login service
-	// useGoogleLogin({
-	// 	onSuccess: handleSuccess,
-	// 	onError: handleError,
-	// });
-
-	// const customBtnRef = useRef<HTMLButtonElement>(null);
-	// const hiddenButton = document.querySelector<HTMLDivElement>('#google-signin-button div[role="button"]');
-	// useEffect(() => {
-	// 	const handleCustomClick = () => {
-	// 		// Trigger a click on the actual button rendered by Google's SDK
-	// 		if (hiddenButton) {
-	// 			hiddenButton.click();
-	// 		}
-	// 	};
-
-	// 	if (customBtnRef.current) {
-	// 		customBtnRef.current.addEventListener("click", handleCustomClick);
-	// 	}
-
-	// 	return () => {
-	// 		if (customBtnRef.current) {
-	// 			customBtnRef.current.removeEventListener("click", handleCustomClick);
-	// 		}
-	// 	};
-	// }, []);
-
-	// const handleCustomClick = () => {
-	// 	if (hiddenButton) {
-	// 		hiddenButton.click();
-	// 	}
-	// };
-
 	const handleSignIn = () => {
 		signIn("google", {
-			callbackUrl: "/dashboard",
+			callbackUrl: `${process.env.NEXT_PUBLIC_APP_BASE_URL}/dashboard`,
 		});
 	};
 
