@@ -35,7 +35,7 @@ const Register = () => {
 							<div className="">
 								<ThemeLogo />
 							</div>
-							<h6 className="text-primary mb-2.5 text-center font-bold">Sponsor Sign up</h6>
+							<h6 className="text-primary mb-2.5 text-center font-bold">Respondent Sign up</h6>
 
 							<h4 className="font-semibold mb-3">Register your Account</h4>
 							<p className="mb-8 text-secondary-light text-lg">Please enter your details.</p>

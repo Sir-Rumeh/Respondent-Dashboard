@@ -870,6 +870,8 @@ export const sponsorTypes = [
 	"Academic Institution",
 	"Individual",
 ];
+export const genderOptions = ["Male", "Female"];
+
 export const monthlyIncomeOptions = [
 	"Not currently working, someone else pays my bills",
 	"Earn less than N30,000 monthly",
@@ -885,6 +887,9 @@ export const ageGroupOptions = [
 	"55 - 64 years",
 	"Above 65 years",
 ];
+
+export const settlemetTypeOptions = ["Urban", "Ural"];
+
 export const educationOptions = [
 	"Pre-school",
 	"Primary incomplete",

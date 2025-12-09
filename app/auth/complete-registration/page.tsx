@@ -21,11 +21,20 @@ import { Input } from "@/components/ui/input";
 import { registerBusiness } from "@/config/auth-actions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { lgasOfNigeria, sponsorTypes, statesOfNigeria } from "@/utils/constants";
+import {
+	ageGroupOptions,
+	educationOptions,
+	genderOptions,
+	lgasOfNigeria,
+	monthlyIncomeOptions,
+	settlemetTypeOptions,
+	sponsorTypes,
+	statesOfNigeria,
+} from "@/utils/constants";
 
 const metadata: Metadata = {
-	title: "Login & Create Account | SurveyPlus Sponsors Admin Dashboard",
-	description: "Login to user account and get started with the SurveyPlus Sponsors Admin Dashboard",
+	title: "Login & Create Account | SurveyPlus Respondents Admin Dashboard",
+	description: "Login to user account and get started with the SurveyPlus Respondents Admin Dashboard",
 };
 
 const ConpleteRegistration = () => {
@@ -41,13 +50,17 @@ const ConpleteRegistration = () => {
 		resolver: zodResolver(completeRegisterSchema),
 		defaultValues: {
 			name: "",
-			sponsorType: "",
+			gender: "",
 			email: email || "",
 			phoneNumber: "",
 			state: "",
 			lga: "",
 			password: "",
 			confirmPassword: "",
+			ageGroup: "",
+			settlementArea: "",
+			monthlyIncome: "",
+			educationLevel: "",
 		},
 	});
 
@@ -58,8 +71,14 @@ const ConpleteRegistration = () => {
 		formData.append("phone", values.phoneNumber);
 		formData.append("state", values.state);
 		formData.append("lga", values.lga);
-		formData.append("sponsor_type", values.sponsorType);
+		formData.append("gender", values.gender);
 		formData.append("password", values.password);
+		//
+		formData.append("password", values.password);
+		formData.append("password", values.password);
+		formData.append("password", values.password);
+		formData.append("password", values.password);
+		//
 
 		try {
 			setLoading(true);
@@ -83,13 +102,13 @@ const ConpleteRegistration = () => {
 	const availableLgas = selectedState ? lgasOfNigeria[selectedState] || [] : [];
 
 	return (
-		<section className="p-10 bg-gradient-to-tr from-[#A81A4D] to-[#D4B4E3] min-h-screen w-full flex items-center justify-center">
+		<section className="p-10 bg-gradient-to-tr from-[#249B00] to-[#9CE77A] min-h-screen w-full flex items-center justify-center">
 			<section className="bg-white dark:bg-slate-900 flex flex-wrap rounded-xl p-10 w-full">
 				<div className="w-full flex flex-col items-center">
 					<div className="">
 						<ThemeLogo />
 					</div>
-					<h6 className="text-primary text-center font-bold">Complete Sponsor Sign up</h6>
+					<h6 className="text-primary text-center font-bold">Complete Respondent Sign up</h6>
 				</div>
 				<div className="w-full flex justify-center">
 					<Form {...form}>
@@ -128,12 +147,12 @@ const ConpleteRegistration = () => {
 							</div>
 
 							<div className="w-full">
-								<Label htmlFor="sponsorType" className="text-black dark:text-white mb-3">
-									Sponsor Type:
+								<Label htmlFor="gender" className="text-black dark:text-white mb-3">
+									Gender:
 								</Label>
 								<FormField
 									control={form.control}
-									name="sponsorType"
+									name="gender"
 									render={({ field }) => (
 										<FormItem>
 											<FormControl>
@@ -144,10 +163,10 @@ const ConpleteRegistration = () => {
 														value={field.value}
 													>
 														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-															<SelectValue placeholder="Select sponsor type" />
+															<SelectValue placeholder="Select Gender" />
 														</SelectTrigger>
 														<SelectContent>
-															{sponsorTypes.map((type) => (
+															{genderOptions.map((type) => (
 																<SelectItem
 																	className="cursor-pointer"
 																	key={type}
@@ -266,7 +285,7 @@ const ConpleteRegistration = () => {
 
 							<div className="w-full">
 								<Label htmlFor="lga" className="text-black dark:text-white mb-3">
-									LGA:
+									Local Government:
 								</Label>
 								<FormField
 									control={form.control}
@@ -309,6 +328,170 @@ const ConpleteRegistration = () => {
 									)}
 								/>
 							</div>
+
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							<div className="w-full">
+								<Label htmlFor="ageGroup" className="text-black dark:text-white mb-3">
+									Age Group:
+								</Label>
+								<FormField
+									control={form.control}
+									name="ageGroup"
+									render={({ field }) => (
+										<FormItem>
+											<FormControl>
+												<div className="relative">
+													<Tag className="absolute start-5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-700 dark:text-neutral-200" />
+													<Select
+														onValueChange={field.onChange}
+														value={field.value}
+													>
+														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
+															<SelectValue placeholder="Select Gender" />
+														</SelectTrigger>
+														<SelectContent>
+															{ageGroupOptions.map((type) => (
+																<SelectItem
+																	className="cursor-pointer"
+																	key={type}
+																	value={type}
+																>
+																	{type}
+																</SelectItem>
+															))}
+														</SelectContent>
+													</Select>
+												</div>
+											</FormControl>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							</div>
+							<div className="w-full">
+								<Label htmlFor="settlementArea" className="text-black dark:text-white mb-3">
+									Settlemrnt Area:
+								</Label>
+								<FormField
+									control={form.control}
+									name="settlementArea"
+									render={({ field }) => (
+										<FormItem>
+											<FormControl>
+												<div className="relative">
+													<Tag className="absolute start-5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-700 dark:text-neutral-200" />
+													<Select
+														onValueChange={field.onChange}
+														value={field.value}
+													>
+														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
+															<SelectValue placeholder="Select Gender" />
+														</SelectTrigger>
+														<SelectContent>
+															{settlemetTypeOptions.map((type) => (
+																<SelectItem
+																	className="cursor-pointer"
+																	key={type}
+																	value={type}
+																>
+																	{type}
+																</SelectItem>
+															))}
+														</SelectContent>
+													</Select>
+												</div>
+											</FormControl>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							</div>
+							<div className="w-full">
+								<Label htmlFor="monthlyIncome" className="text-black dark:text-white mb-3">
+									Monthly Income:
+								</Label>
+								<FormField
+									control={form.control}
+									name="monthlyIncome"
+									render={({ field }) => (
+										<FormItem>
+											<FormControl>
+												<div className="relative">
+													<Tag className="absolute start-5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-700 dark:text-neutral-200" />
+													<Select
+														onValueChange={field.onChange}
+														value={field.value}
+													>
+														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
+															<SelectValue placeholder="Select Gender" />
+														</SelectTrigger>
+														<SelectContent>
+															{monthlyIncomeOptions.map((type) => (
+																<SelectItem
+																	className="cursor-pointer"
+																	key={type}
+																	value={type}
+																>
+																	{type}
+																</SelectItem>
+															))}
+														</SelectContent>
+													</Select>
+												</div>
+											</FormControl>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							</div>
+							<div className="w-full">
+								<Label htmlFor="educationLevel" className="text-black dark:text-white mb-3">
+									Education Level:
+								</Label>
+								<FormField
+									control={form.control}
+									name="educationLevel"
+									render={({ field }) => (
+										<FormItem>
+											<FormControl>
+												<div className="relative">
+													<Tag className="absolute start-5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-700 dark:text-neutral-200" />
+													<Select
+														onValueChange={field.onChange}
+														value={field.value}
+													>
+														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
+															<SelectValue placeholder="Select Gender" />
+														</SelectTrigger>
+														<SelectContent>
+															{educationOptions.map((type) => (
+																<SelectItem
+																	className="cursor-pointer"
+																	key={type}
+																	value={type}
+																>
+																	{type}
+																</SelectItem>
+															))}
+														</SelectContent>
+													</Select>
+												</div>
+											</FormControl>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							</div>
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							{/*  */}
+							{/*  */}
 
 							<div className="w-full">
 								<Label htmlFor="password" className="text-black dark:text-white mb-3">

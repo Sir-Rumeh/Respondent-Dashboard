@@ -37,7 +37,11 @@ export const registerSchema = z.object({
 export const completeRegisterSchema = z
 	.object({
 		name: nameField,
-		sponsorType: z.string().min(1, "Sponsor Type is required"),
+		gender: z.string().min(1, "Gender is required"),
+		ageGroup: z.string().min(1, "Age group is required"),
+		settlementArea: z.string().min(1, "Settlement area is required"),
+		monthlyIncome: z.string().min(1, "Monthly income is required"),
+		educationLevel: z.string().min(1, "Education level is required"),
 		email: emailField,
 		phoneNumber: phoneNumberField,
 		state: nameField,
@@ -47,17 +51,8 @@ export const completeRegisterSchema = z
 	})
 	.refine((data) => data.password === data.confirmPassword, {
 		message: "Passwords do not match",
-		path: ["confirmPassword"], // 👈 attach error to confirmPassword field
+		path: ["confirmPassword"],
 	});
-
-// export const registerSchema = loginSchema.extend({
-// 	username: z.string().min(2, {
-// 	  message: "Username must be at least 2 characters.",
-// 	}),
-// 	acceptTerms: z.literal(true, {
-// 	  errorMap: () => ({ message: "You must accept the terms and conditions" }),
-// 	}),
-// });
 
 // Forgot Password Schema
 export const forgotPasswordSchema = z.object({
