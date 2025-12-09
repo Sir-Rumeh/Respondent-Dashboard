@@ -19,13 +19,6 @@ const authImage: StaticImg = {
 };
 
 const Login = () => {
-	// 	useEffect(() => {
-	//     // 👈 Only run this code if 'window' is defined (i.e., we are in the browser)
-	//     if (typeof window !== 'undefined') {
-	//       const storedData = localStorage.getItem('myData');
-	//       setData(storedData);
-	//     }
-	//   }, []);
 	return (
 		<ClientOnly>
 			<section className="bg-white dark:bg-slate-900 flex flex-wrap min-h-screen">
@@ -44,7 +37,7 @@ const Login = () => {
 							<div className="">
 								<ThemeLogo />
 							</div>
-							<h6 className="text-primary mb-2.5 text-center font-bold">Sponsor Sign in</h6>
+							<h6 className="text-primary mb-2.5 text-center font-bold">Respondent Sign in</h6>
 
 							<h4 className="font-semibold mb-3">Sign In to your Account</h4>
 							<p className="mb-8 text-secondary-light text-lg">
