@@ -74,10 +74,10 @@ const ConpleteRegistration = () => {
 		formData.append("gender", values.gender);
 		formData.append("password", values.password);
 		//
-		formData.append("password", values.password);
-		formData.append("password", values.password);
-		formData.append("password", values.password);
-		formData.append("password", values.password);
+		formData.append("age_group", values.ageGroup);
+		formData.append("settlement", values.settlementArea);
+		formData.append("monthly_income", values.monthlyIncome);
+		formData.append("education", values.educationLevel);
 		//
 
 		try {
@@ -329,11 +329,6 @@ const ConpleteRegistration = () => {
 								/>
 							</div>
 
-							{/*  */}
-							{/*  */}
-							{/*  */}
-							{/*  */}
-							{/*  */}
 							<div className="w-full">
 								<Label htmlFor="ageGroup" className="text-black dark:text-white mb-3">
 									Age Group:
@@ -351,7 +346,7 @@ const ConpleteRegistration = () => {
 														value={field.value}
 													>
 														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-															<SelectValue placeholder="Select Gender" />
+															<SelectValue placeholder="Select Age Group" />
 														</SelectTrigger>
 														<SelectContent>
 															{ageGroupOptions.map((type) => (
@@ -389,7 +384,7 @@ const ConpleteRegistration = () => {
 														value={field.value}
 													>
 														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-															<SelectValue placeholder="Select Gender" />
+															<SelectValue placeholder="Select Settlement Area" />
 														</SelectTrigger>
 														<SelectContent>
 															{settlemetTypeOptions.map((type) => (
@@ -427,7 +422,7 @@ const ConpleteRegistration = () => {
 														value={field.value}
 													>
 														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-															<SelectValue placeholder="Select Gender" />
+															<SelectValue placeholder="Select Monthly Income" />
 														</SelectTrigger>
 														<SelectContent>
 															{monthlyIncomeOptions.map((type) => (
@@ -465,7 +460,7 @@ const ConpleteRegistration = () => {
 														value={field.value}
 													>
 														<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-															<SelectValue placeholder="Select Gender" />
+															<SelectValue placeholder="Select Education Level" />
 														</SelectTrigger>
 														<SelectContent>
 															{educationOptions.map((type) => (
@@ -486,12 +481,6 @@ const ConpleteRegistration = () => {
 									)}
 								/>
 							</div>
-							{/*  */}
-							{/*  */}
-							{/*  */}
-							{/*  */}
-							{/*  */}
-							{/*  */}
 
 							<div className="w-full">
 								<Label htmlFor="password" className="text-black dark:text-white mb-3">
