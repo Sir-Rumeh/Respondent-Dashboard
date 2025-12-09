@@ -45,90 +45,118 @@
 
 :root {
 	--radius: 0.625rem;
-	--background: oklch(1 0 0);
-	--foreground: oklch(29.042% 0.02109 240.062);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.44 0.18 355.27);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--input: oklch(48.396% 0.0077 17.031);
-	--ring: oklch(0.708 0 0);
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
-	--sidebar: oklch(0.44 0.18 355.27);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+
+	/* Surfaces / text */
+	--background: oklch(99.5% 0 0); /* page background (near-white) */
+	--foreground: oklch(12.5% 0.018 250); /* primary body text (dark) */
+
+	/* Cards / popovers */
+	--card: oklch(99% 0 0);
+	--card-foreground: oklch(14% 0.02 250);
+
+	--popover: oklch(99% 0 0);
+	--popover-foreground: oklch(14% 0.02 250);
+
+	/* Brand primary (exact value you provided) */
+	--primary: oklch(57.387% 0.17755 138.197);
+	/* readable text on primary: light */
+	--primary-foreground: oklch(98.5% 0.005 138.197);
+
+	/* Supporting tones (greys tuned toward warm-neutral to sit with green) */
+	--secondary: oklch(92% 0.01 220);
+	--secondary-foreground: oklch(22% 0.02 220);
+
+	--muted: oklch(95% 0.008 220);
+	--muted-foreground: oklch(44% 0.012 220);
+
+	--accent: oklch(94% 0.02 150);
+	--accent-foreground: oklch(20% 0.02 150);
+
+	/* destructive (keeps red styling) */
+	--destructive: oklch(58% 0.22 28);
+	--destructive-foreground: oklch(98.5% 0.005 28);
+
+	/* Borders / inputs / rings */
+	--border: oklch(89% 0.01 220);
+	--input: oklch(96% 0.006 220);
+	--ring: oklch(65% 0.08 138.197); /* subtle green glow for focus */
+
+	/* Chart palette tuned to the primary hue and complementary accents */
+	--chart-1: oklch(57.387% 0.17755 138.197); /* primary */
+	--chart-2: oklch(58% 0.1 200); /* bluish complement */
+	--chart-3: oklch(45% 0.09 240); /* purple/indigo style */
+	--chart-4: oklch(82% 0.16 95); /* yellow/amber accent */
+	--chart-5: oklch(73% 0.14 60); /* warm orange-green */
+
+	/* Sidebar (light variant) */
+	--sidebar: oklch(97% 0.005 220);
+	--sidebar-foreground: oklch(18% 0.02 220);
+
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+
+	--sidebar-accent: oklch(94% 0.02 150);
+	--sidebar-accent-foreground: oklch(20% 0.02 150);
+
+	--sidebar-border: oklch(88% 0.01 220);
+	--sidebar-ring: oklch(65% 0.08 138.197);
 }
 
 .dark {
 	--radius: 0.625rem;
-	/* General Inversion */
-	--background: oklch(0.12 0 0); /* Dark gray background (low L) */
-	--foreground: oklch(0.9 0 0); /* Light text (high L) */
 
-	/* Card/Popover Surfaces (Slightly lighter than background) */
-	--card: oklch(0.15 0 0);
-	--card-foreground: oklch(0.95 0 0);
-	--popover: oklch(0.15 0 0);
-	--popover-foreground: oklch(0.95 0 0);
+	/* Surfaces / text */
+	--background: oklch(9% 0.01 220); /* dark page background */
+	--foreground: oklch(96% 0.005 220); /* primary body text (light) */
 
-	/* Primary/Accent Colors (Keep H & C, increase L for pop) */
-	--primary: oklch(0.65 0.25 355.27); /* Lighter, more vibrant primary */
-	--primary-foreground: oklch(0.15 0 0); /* Dark text on primary */
+	/* Cards / popovers */
+	--card: oklch(14% 0.01 220);
+	--card-foreground: oklch(94% 0.005 220);
 
-	--secondary: oklch(0.28 0 0); /* Darker secondary background */
-	--secondary-foreground: oklch(0.85 0 0); /* Lighter secondary text */
+	--popover: oklch(14% 0.01 220);
+	--popover-foreground: oklch(94% 0.005 220);
 
-	--muted: oklch(0.23 0 0); /* Darker muted background */
-	--muted-foreground: oklch(0.65 0 0); /* Medium-light muted text */
+	/* Primary — darker variant of your primary for dark mode */
+	--primary: oklch(42% 0.17755 138.197); /* lower L for stronger contrast on dark bg */
+	--primary-foreground: oklch(98.5% 0.005 138.197); /* light text on primary */
 
-	--accent: oklch(0.28 0 0); /* Darker accent background */
-	--accent-foreground: oklch(0.85 0 0); /* Lighter accent text */
+	/* Supporting tones (dark neutrals) */
+	--secondary: oklch(28% 0.01 220);
+	--secondary-foreground: oklch(92% 0.005 220);
 
-	--destructive: oklch(0.65 0.28 27.325); /* Lighter red for visibility */
+	--muted: oklch(26% 0.01 220);
+	--muted-foreground: oklch(74% 0.01 220);
 
-	/* Borders, Inputs, Rings */
-	--border: oklch(0.38 0 0); /* Darker, but visible border */
-	--input: oklch(0.2 0 0); /* Darker input background */
-	--ring: oklch(0.6 0 0); /* Light focus ring */
+	--accent: oklch(30% 0.02 150);
+	--accent-foreground: oklch(92% 0.005 150);
 
-	/* Sidebar Variables (Inverted to match the dark theme) */
-	--sidebar: oklch(0.2 0 0); /* Dark sidebar background */
-	--sidebar-foreground: oklch(0.9 0 0); /* Light sidebar text */
+	--destructive: oklch(44% 0.2 28);
+	--destructive-foreground: oklch(98.5% 0.005 28);
 
-	--sidebar-primary: oklch(0.65 0.25 355.27); /* Sidebar active item background (matches --primary) */
-	--sidebar-primary-foreground: oklch(0.15 0 0); /* Sidebar active item text (matches --primary-foreground) */
+	/* Borders / inputs / rings */
+	--border: oklch(22% 0.01 220);
+	--input: oklch(16% 0.01 220);
+	--ring: oklch(50% 0.09 138.197); /* softer green ring on dark */
 
-	--sidebar-accent: oklch(0.3 0 0); /* Darker sidebar hover background */
-	--sidebar-accent-foreground: oklch(0.85 0 0); /* Lighter sidebar hover text */
+	/* Chart palette (kept readable on dark bg) */
+	--chart-1: oklch(42% 0.17755 138.197); /* dark primary */
+	--chart-2: oklch(46% 0.11 200);
+	--chart-3: oklch(36% 0.09 240);
+	--chart-4: oklch(68% 0.14 95);
+	--chart-5: oklch(62% 0.12 60);
 
-	--sidebar-border: oklch(0.35 0 0); /* Dark sidebar border */
-	--sidebar-ring: oklch(0.6 0 0); /* Light sidebar focus ring */
+	/* Sidebar (dark) */
+	--sidebar: oklch(14% 0.01 220);
+	--sidebar-foreground: oklch(94% 0.005 220);
 
-	/* Chart colors typically do not invert, as they represent specific data points */
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+
+	--sidebar-accent: oklch(28% 0.02 150);
+	--sidebar-accent-foreground: oklch(92% 0.005 150);
+
+	--sidebar-border: oklch(18% 0.01 220);
+	--sidebar-ring: oklch(50% 0.09 138.197);
 }
 
 @layer base {
