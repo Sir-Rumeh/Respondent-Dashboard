@@ -319,10 +319,15 @@ export default function DashboardPage() {
 												<TableRow
 													className="bg-card rounded-lg w-full p-4 flex items-center justify-start gap-5 relative cursor-pointer"
 													key={index}
-													onClick={() => {
-														setSurveyId(survey.id);
-														setIsSurveyResultModal(true);
-													}}
+													// onClick={() => {
+													// 	setSurveyId(survey.id);
+													// 	setIsSurveyResultModal(true);
+													// 	router.push(
+													// 		`/take-survey?from=dashboard&surveyId=${encodeURIComponent(
+													// 			survey.id
+													// 		)}`
+													// 	);
+													// }}
 												>
 													<TableCell className="font-medium min-w-[400px]">
 														<div className="flex flex-col items-start gap-2 font-bold">

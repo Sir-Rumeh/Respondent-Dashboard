@@ -47,15 +47,6 @@ const ProfileDropdown = () => {
 				side="bottom"
 				align="end"
 			>
-				<div className="py-3 px-4 rounded-lg bg-primary/10 dark:bg-primar flex items-center justify-between">
-					<div>
-						<h6 className="text-lg text-neutral-900 dark:text-white font-semibold mb-0">
-							{session?.user?.image && session?.user?.name ? session?.user?.name : "Robiul Hasan"}
-						</h6>
-						<span className="text-sm text-neutral-500 dark:text-neutral-300">Admin</span>
-					</div>
-				</div>
-
 				<div className="max-h-[400px] overflow-y-auto scroll-sm pt-4">
 					<ul className="flex flex-col gap-3">
 						<li>
