@@ -45,7 +45,7 @@ interface Question {
 	id: number;
 	questionText: string;
 	answerText: string;
-	type: "Single line text" | "Radio mode" | "Checkbox" | "Dropdown";
+	type: "single_line_text" | "radio_mode" | "checkbox" | "dropdown";
 	options?: string[];
 	sectionId: number;
 }
@@ -75,9 +75,34 @@ const CreateSurveyPage = () => {
 	const [questions, setQuestions] = useState<Question[]>([
 		{
 			id: 1,
-			questionText: "",
-			answerText: "",
-			type: "Single line text",
+			questionText: "What color is this",
+			answerText: "Option 1",
+			type: "single_line_text",
+			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+			sectionId: 1,
+		},
+		{
+			id: 2,
+			questionText: "What color is this",
+			answerText: "Option 1",
+			type: "radio_mode",
+			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+			sectionId: 1,
+		},
+		{
+			id: 3,
+			questionText: "What color is this",
+			answerText: "Option 1",
+			type: "checkbox",
+			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+			sectionId: 1,
+		},
+		{
+			id: 4,
+			questionText: "What color is this",
+			answerText: "Option 1",
+			type: "dropdown",
+			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
 			sectionId: 1,
 		},
 	]);
@@ -108,7 +133,7 @@ const CreateSurveyPage = () => {
 				id: questions.length + 1,
 				questionText: "",
 				answerText: "",
-				type: "Single line text",
+				type: "single_line_text",
 				options: [],
 				sectionId: currentSectionId,
 			},
@@ -305,7 +330,7 @@ const CreateSurveyPage = () => {
 	];
 
 	const questionTypes = [
-		{ value: "Single line text", label: "Single line text" },
+		{ value: "single_line_text", label: "single_line_text" },
 		{ value: "Radio mode", label: "Radio mode" },
 		{ value: "Checkbox", label: "Checkbox" },
 		{ value: "Dropdown", label: "Dropdown" },
@@ -323,56 +348,11 @@ const CreateSurveyPage = () => {
 					>
 						<ArrowBackIcon /> Back
 					</Button>
-					<div className="flex gap-4">
-						<Button
-							variant="outline"
-							className="flex items-center gap-2 bg-transparent border border-primary hover:bg-primary  text-primary rounded-lg p-5 text-md"
-						>
-							<DraftIcon /> Save to draft
-						</Button>
-						<Button
-							variant="outline"
-							className="flex items-center gap-2 bg-transparent border border-primary hover:bg-primary  text-primary rounded-lg p-5 text-md"
-						>
-							<ImportIcon className="scale-150 " /> Import template
-						</Button>
-						<Button
-							onClick={() => {
-								const questionsValid = handleValidateQuestions(questions);
-								if (!questionsValid) return;
-								setIsCheckoutModal(true);
-							}}
-							className="flex items-center p-5 gap-2 bg-primary hover:bg-primary/90 text-white text-md"
-						>
-							<CheckoutIcon /> Proceed to checkout
-						</Button>
-					</div>
 				</div>
 
 				{/* Title and Question Mode Section */}
-				<div className="w-full flex justify-between items-center bg-primary text-white py-4 px-8 rounded-tl-lg rounded-tr-lg shadow-sm ">
+				<div className="w-full flex justify-between items-center bg-primary text-white py-5 px-8 rounded-tl-lg rounded-tr-lg shadow-sm ">
 					<h1 className="text-2xl font-semibold text-white">{surveyTitle}</h1>
-					<div className="flex items-center gap-4">
-						<Button
-							variant="outline"
-							className="flex items-center gap-2 border hover:bg-primary/20 text-white rounded-lg p-5 text-md border-card hover:border-white"
-							onClick={() => setIsPreview(true)}
-						>
-							Preview
-						</Button>
-						<Select onValueChange={setCategory} value={category}>
-							<SelectTrigger className="cursor-pointer w-[200px] text-white border border-white px-5 dark:border-white focus:border-white dark:focus:border-white focus-visible:border-white h-12 rounded-sm !shadow-none !ring-0">
-								<SelectValue placeholder="Questionaire Mode" />
-							</SelectTrigger>
-							<SelectContent>
-								{modeTypes.map((mode) => (
-									<SelectItem className="cursor-pointer" key={mode.label} value={mode.value}>
-										{mode.label}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-					</div>
 				</div>
 
 				{/* Questions Section */}
@@ -384,281 +364,155 @@ const CreateSurveyPage = () => {
 						</CardContent>
 						{/* Questions In Sections*/}
 						<CardContent className="p-0">
-							{sections.map((section, sectionIndex) => {
+							{questions.map((question) => {
 								// Filter questions for this section
-								const sectionQuestions = questions.filter((q) => q.sectionId === section.id);
-
 								return (
-									<div key={section.id} className="mb-10 border-b pb-6 last:border-0">
-										{/* Section Header Input */}
-										<div className="mb-6 flex flex-col gap-2 bg-gray-50 p-4 rounded-md border border-dashed border-gray-300">
-											<Label className="text-gray-500 text-md uppercase font-bold tracking-wider">
-												Section Title
-											</Label>
-											<Input
-												value={section.title}
-												onChange={(e) =>
-													handleSectionTitleChange(section.id, e.target.value)
-												}
-												className="border border-gray-400 mt-1 !shadow-none !ring-0"
-												placeholder="Enter Section Name"
-												// disabled={isPreview}
-											/>
-										</div>
-
-										{sectionQuestions.length === 0 && (
-											<div className="text-center py-8 text-gray-400 text-sm italic">
-												No questions in this section yet. Click "Add New Question"
-												below.
-											</div>
-										)}
-
-										{sectionQuestions.map((question, index) => (
-											<div key={question.id} className="mb-6 last:mb-0">
-												<p className=" text-black text-lg mb-2 font-bold">
-													{questions.findIndex((q) => q.id === question.id) + 1}{" "}
-													of {questions.length} Questions
-												</p>
-												<div className="border border-gray-400 p-6 xl:p-8 rounded-lg">
-													<div className="w-full flex items-center justify-end">
-														<CustomDropdown
-															options={questionTypes}
-															placeholder="Single line text"
-															defaultValue={question.type}
-															onValueChange={(value: any) =>
-																handleQuestionChange(
-																	question.id,
-																	"type",
-																	value
-																)
-															}
-															selectTriggerClasses="border border-primary/50 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 bg-transparent h-12  !shadow-none !ring-0 w-[160px]"
-														/>
-													</div>
-
-													<div className="w-full mt-5">
-														<Label
-															htmlFor={`question-${question.id}`}
-															className="sr-only"
-														>
-															Question
-														</Label>
-														<Input
-															type="text"
-															id={`question-${question.id}`}
-															placeholder="Enter question here"
-															value={question.questionText}
+									<div key={question.id} className="mb-10 border-b pb-6 last:border-0">
+										<div key={question.id} className="mb-6 last:mb-0">
+											<p className=" text-black text-lg mb-2 font-bold">
+												{questions.findIndex((q) => q.id === question.id) + 1} of{" "}
+												{questions.length} Questions
+											</p>
+											<div className="border border-gray-400 p-6 xl:p-8 rounded-lg">
+												<div className="w-full mt-5">
+													<Label
+														htmlFor={`question-${question.id}`}
+														className="sr-only"
+													>
+														Question
+													</Label>
+													<Input
+														type="text"
+														id={`question-${question.id}`}
+														placeholder="Enter question here"
+														value={question.questionText}
+														disabled
+														className="border border-gray-400 h-12 !shadow-none !ring-0"
+													/>
+												</div>
+												{/* Survey Answer Section */}
+												<div className="w-full mt-5">
+													<Label
+														htmlFor={`answer-${question.id}`}
+														className="sr-only"
+													>
+														Answer
+													</Label>
+													{question.type === "single_line_text" && (
+														<textarea
+															id={`answer-${question.id}`}
+															placeholder="Enter answer here"
+															value={question.answerText}
 															onChange={(e) =>
 																handleQuestionChange(
 																	question.id,
-																	"questionText",
+																	"answerText",
 																	e.target.value
 																)
 															}
-															className="border border-gray-400 h-12 !shadow-none !ring-0"
-															// disabled={isPreview}
+															className="border border-gray-400 h-12 !shadow-none !ring-0 min-h-[150px] w-full rounded-sm px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 														/>
-													</div>
-													{/* Survey Answer Section */}
-													<div className="w-full mt-5">
-														<Label
-															htmlFor={`answer-${question.id}`}
-															className="sr-only"
-														>
-															Answer
-														</Label>
-														{question.type === "Single line text" && (
-															<textarea
-																id={`answer-${question.id}`}
-																placeholder="Enter answer here"
-																value={question.answerText}
-																onChange={(e) =>
-																	handleQuestionChange(
-																		question.id,
-																		"answerText",
-																		e.target.value
-																	)
-																}
-																className="border border-gray-400 h-12 !shadow-none !ring-0 min-h-[150px] w-full rounded-sm px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-															/>
-														)}
-														{(question.type === "Radio mode" ||
-															question.type === "Checkbox" ||
-															question.type === "Dropdown") && (
-															<>
-																<div className="space-y-4">
-																	{question.options?.map(
-																		(option, optionIndex) => (
-																			<div
-																				key={optionIndex}
-																				className="flex items-center gap-2 relative focus:border-primary border-b"
-																			>
-																				{question.type ===
-																					"Radio mode" && (
-																					<input
-																						type="radio"
-																						name={`radio-${question.id}`}
-																						className="h-4 w-4 text-primary focus:ring-primary border-gray-300 accent-primary cursor-pointer"
-																						onChange={(
-																							e
-																						) =>
-																							handleQuestionChange(
-																								question.id,
-																								"answerText",
-																								option
-																							)
-																						}
-																					/>
-																				)}
-																				{question.type ===
-																					"Checkbox" && (
-																					<input
-																						type="checkbox"
-																						className="h-4 w-4 text-primary focus:ring-primary rounded border-gray-300 accent-primary cursor-pointer"
-																						onChange={(
-																							e
-																						) =>
-																							handleQuestionChange(
-																								question.id,
-																								"answerText",
-																								option
-																							)
-																						}
-																					/>
-																				)}
-																				{question.type ===
-																					"Dropdown" && (
-																					<SelectPrimitive.Icon
-																						asChild
-																						onChange={(
-																							e
-																						) =>
-																							handleQuestionChange(
-																								question.id,
-																								"answerText",
-																								option
-																							)
-																						}
-																					>
-																						<ChevronDownIcon className="size-4 text-primary" />
-																					</SelectPrimitive.Icon>
-																				)}
-																				<Input
-																					value={option}
+													)}
+													{(question.type === "radio_mode" ||
+														question.type === "checkbox" ||
+														question.type === "dropdown") && (
+														<>
+															<div className="space-y-4">
+																{question.options?.map(
+																	(option, optionIndex) => (
+																		<div
+																			key={optionIndex}
+																			className="flex items-center gap-2 relative focus:border-primary border-b"
+																		>
+																			{question.type ===
+																				"radio_mode" && (
+																				<input
+																					type="radio"
+																					name={`radio-${question.id}`}
+																					className="h-4 w-4 text-primary focus:ring-primary border-gray-300 accent-primary cursor-pointer"
 																					onChange={(
 																						e
-																					) => {
-																						const newOptions =
-																							[
-																								...(question.options ||
-																									[]),
-																							];
-																						newOptions[
-																							optionIndex
-																						] =
-																							e.target.value;
+																					) =>
 																						handleQuestionChange(
 																							question.id,
-																							"options",
-																							newOptions
-																						);
-																					}}
-																					className="flex-1 border-gray-300 border-0 border-t-0 border-l-0 border-r-0 rounded-none focus:ring-0 disabled:opacity-100"
+																							"answerText",
+																							option
+																						)
+																					}
 																				/>
-																				{(question.options
-																					?.length ??
-																					0) > 1 && (
-																					<Button
-																						variant="ghost"
-																						onClick={() =>
-																							handleDeleteOption(
-																								question.id,
-																								optionIndex
-																							)
-																						}
-																						className="h-2 w-2 py-3 text-red-500 hover:bg-red-100 absolute right-0 "
-																					>
-																						<Trash2 className="h-4 w-4" />
-																					</Button>
-																				)}
-																			</div>
-																		)
-																	)}
-																	<Button
-																		variant="outline"
-																		onClick={() =>
-																			handleAddOption(
-																				question.id
-																			)
-																		}
-																		className="w-auto flex items-center gap-2 bg-primary/5 border-0 hover:text-prim text-primary hover:bg-primary/10"
-																	>
-																		<Plus className="h-5 w-5 bg-primary/8 rounded-8" />{" "}
-																		Add options
-																	</Button>
-																</div>
-															</>
-														)}
-														<div className="flex justify-end items-center gap-4 mt-3">
-															<Button
-																onClick={() =>
-																	handleDeleteQuestion(question.id)
-																}
-																variant="outline"
-																className="flex items-center gap-2 border-primary text-primary hover:bg-primary hover:border-none"
-																disabled={
-																	deleteQuestionLoadingStates[
-																		question.id
-																	]
-																} // Disable while loading
-															>
-																{deleteQuestionLoadingStates[
-																	question.id
-																] ? (
-																	<>
-																		<Loader2 className="h-4 w-4 animate-spin" />{" "}
-																		Deleting...
-																	</>
-																) : (
-																	<>
-																		<Trash2 className="h-4 w-4" />{" "}
-																		Delete
-																	</>
+																			)}
+																			{question.type ===
+																				"checkbox" && (
+																				<input
+																					type="checkbox"
+																					className="h-4 w-4 text-primary focus:ring-primary rounded border-gray-300 accent-primary cursor-pointer"
+																					onChange={(
+																						e
+																					) =>
+																						handleQuestionChange(
+																							question.id,
+																							"answerText",
+																							option
+																						)
+																					}
+																				/>
+																			)}
+																			{question.type ===
+																				"dropdown" && (
+																				<SelectPrimitive.Icon
+																					asChild
+																					onChange={(
+																						e
+																					) =>
+																						handleQuestionChange(
+																							question.id,
+																							"answerText",
+																							option
+																						)
+																					}
+																				>
+																					<ChevronDownIcon className="size-4 text-primary" />
+																				</SelectPrimitive.Icon>
+																			)}
+																			<Input
+																				value={option}
+																				disabled
+																				className="flex-1 border-gray-300 border-0 border-t-0 border-l-0 border-r-0 rounded-none focus:ring-0 disabled:opacity-100"
+																			/>
+																		</div>
+																	)
 																)}
-															</Button>
-
-															<Button
-																onClick={() =>
-																	handleAddQuestionToSurvey(question)
-																}
-																className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white"
-																disabled={addedQuestionIds.includes(
-																	question.id
-																)}
-															>
-																{addedQuestionIds.includes(
-																	question.id
-																) ? (
-																	"Added to survey"
-																) : addToSurveyloadingStates[
-																		question.id
-																  ] ? (
-																	<>
-																		<Loader2 className="animate-spin h-4.5 w-4.5 mr-2" />
-																		Adding...
-																	</>
-																) : (
-																	<>
-																		<Plus className="h-4 w-4" />
-																		Add question to survey
-																	</>
-																)}
-															</Button>
-														</div>
+															</div>
+														</>
+													)}
+													<div className="flex justify-end items-center gap-4 mt-3">
+														<Button
+															onClick={() =>
+																handleAddQuestionToSurvey(question)
+															}
+															className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white"
+															disabled={addedQuestionIds.includes(
+																question.id
+															)}
+														>
+															{addedQuestionIds.includes(question.id) ? (
+																"Added to survey"
+															) : addToSurveyloadingStates[question.id] ? (
+																<>
+																	<Loader2 className="animate-spin h-4.5 w-4.5 mr-2" />
+																	Adding...
+																</>
+															) : (
+																<>
+																	<Plus className="h-4 w-4" />
+																	Add question to survey
+																</>
+															)}
+														</Button>
 													</div>
 												</div>
 											</div>
-										))}
+										</div>
 									</div>
 								);
 							})}
@@ -666,19 +520,12 @@ const CreateSurveyPage = () => {
 
 						{/* Bottom Buttons Section */}
 
-						<div className="flex justify-end items-center gap-4 mt-3">
+						<div className="flex justify-center items-center gap-4">
 							<Button
-								onClick={handleAddSection}
-								variant="secondary"
-								className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-800"
+								onClick={() => {}}
+								className="flex items-center p-5 gap-2 bg-primary hover:bg-primary/90 text-white text-md"
 							>
-								<LayoutList className="h-4 w-4" /> Add New Section
-							</Button>
-							<Button
-								onClick={handleAddQuestion}
-								className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white"
-							>
-								<Plus className="h-4 w-4" /> Add New question
+								Submit Response
 							</Button>
 						</div>
 					</Card>

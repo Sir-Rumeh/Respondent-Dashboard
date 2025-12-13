@@ -322,11 +322,6 @@ export default function DashboardPage() {
 													// onClick={() => {
 													// 	setSurveyId(survey.id);
 													// 	setIsSurveyResultModal(true);
-													// 	router.push(
-													// 		`/take-survey?from=dashboard&surveyId=${encodeURIComponent(
-													// 			survey.id
-													// 		)}`
-													// 	);
 													// }}
 												>
 													<TableCell className="font-medium min-w-[400px]">
@@ -394,10 +389,20 @@ export default function DashboardPage() {
 													<TableCell className="absolute -top-2 right-3">
 														{getStatusBadge(survey.status)}
 													</TableCell>
-													<TableCell>
-														<i>
-															<SurveyIconSVG />
-														</i>
+													<TableCell className="flex items-center justify-end">
+														<button
+															onClick={() => {
+																router.push(
+																	`/take-survey?from=dashboard&surveyId=${encodeURIComponent(
+																		survey.id
+																	)}`
+																);
+															}}
+															className={`px-4 py-2 rounded-lg font-bold transition text-primary flex items-center gap-1 cursor-pointer `}
+															type="button"
+														>
+															Take Survey
+														</button>
 													</TableCell>
 												</TableRow>
 											))
