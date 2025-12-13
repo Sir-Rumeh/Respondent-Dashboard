@@ -38,6 +38,9 @@ import DashboardSkeleton from "../../components/dashboard-skeleton-loader";
 import { useLoading } from "@/contexts/LoadingContext";
 import AccountConnectedIcon from "@/public/assets/svgs/AccountConnectedIcon";
 import ConnectAccountIcon from "@/public/assets/svgs/ConnectAccountIcon";
+import CustomPagination, { PaginationData } from "../../components/custom-pagination";
+import WithdrawalModal from "./withdrawal-modal";
+import AirtimeTopUpModal from "./airtime-topup-modal";
 
 // export const metadata: Metadata = {
 // 	title: "SurveyPlus Respondents Dashboard",
@@ -98,10 +101,17 @@ export default function DashboardPage() {
 	const username = `${loggedInUser?.firstname + " " + loggedInUser?.lastname}`;
 	const [isCreateSurveyModal, setIsCreateSurveyModal] = useState<boolean>(false);
 	const [isSurveyResultModal, setIsSurveyResultModal] = useState<boolean>(false);
+	const [isWithdrawModal, setIsWithdrawModal] = useState(false);
+	const [isTopUpModal, setIsTopUpModal] = useState(false);
+
 	const [isSurveyLoading, setIsSurveyLoading] = useState<boolean>(false);
 	const [surveys, setSurveys] = useState<any[]>();
 	const [surveyId, setSurveyId] = useState<number | string>("");
 	const router = useRouter();
+	const [paginationData, setPaginationData] = useState<PaginationData>({
+		pageNumber: 1,
+		pageSize: 5, // or 10
+	});
 
 	const surveyTypes = [
 		{ value: "all", label: "All Surveys" },
@@ -158,7 +168,7 @@ export default function DashboardPage() {
 										username ?? ""
 									}`}</h5>
 								</div>
-								<div className="flex justify-between items-center ">
+								<div className="flex justify-between items-end">
 									<div className="flex flex-col gap-1">
 										<p>
 											Email:{" "}
@@ -257,7 +267,7 @@ export default function DashboardPage() {
 											className={cn(
 												"bg-transparent border border-primary hover:bg-primary/20 hover:border-none  text-primary rounded-lg px-5"
 											)}
-											// onClick={() => router.push("/profile")}
+											onClick={() => setIsTopUpModal(true)}
 										>
 											Airtime Top-up
 										</Button>
@@ -266,6 +276,7 @@ export default function DashboardPage() {
 										<Button
 											type="submit"
 											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 rounded-sm w-full"
+											onClick={() => setIsWithdrawModal(true)}
 										>
 											Withdraw
 										</Button>
@@ -391,6 +402,15 @@ export default function DashboardPage() {
 											</div>
 										)}
 									</TableBody>
+
+									<div className="w-full flex items-center justify-center mt-5">
+										<CustomPagination
+											rowCount={100}
+											paginationData={paginationData}
+											setPaginationData={setPaginationData}
+											// optional: onPageChange={() => console.log("Page changed")}
+										/>
+									</div>
 								</Table>
 							</div>
 						</div>
@@ -398,12 +418,13 @@ export default function DashboardPage() {
 				</div>
 			)}
 
-			<CreateSurveyModal isOpen={isCreateSurveyModal} onClose={() => setIsCreateSurveyModal(false)} />
 			<SurveyResultModal
 				surveyId={surveyId}
 				isOpen={isSurveyResultModal}
 				onClose={() => setIsSurveyResultModal(false)}
 			/>
+			<WithdrawalModal isOpen={isWithdrawModal} onClose={() => setIsWithdrawModal(false)} />
+			<AirtimeTopUpModal isOpen={isTopUpModal} onClose={() => setIsTopUpModal(false)} />
 		</>
 	);
 }
