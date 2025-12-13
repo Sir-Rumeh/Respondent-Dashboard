@@ -38,7 +38,7 @@ import AccountConnectedIcon from "@/public/assets/svgs/AccountConnectedIcon";
 import ConnectAccountIcon from "@/public/assets/svgs/ConnectAccountIcon";
 
 // export const metadata: Metadata = {
-// 	title: "SurveyPlus Sponsors Dashboard",
+// 	title: "SurveyPlus Respondents Dashboard",
 // 	description: "Dashboard for managing and monitoring surveys.",
 // };
 

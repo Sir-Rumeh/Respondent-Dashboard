@@ -10,8 +10,8 @@ import LoginForm from "@/components/auth/login-form";
 import { ClientOnly } from "@/app/client-only";
 
 const metadata: Metadata = {
-	title: "Login & Create Account | SurveyPlus Sponsors Admin Dashboard",
-	description: "Login to user account and get started with the SurveyPlus Sponsors Admin Dashboard",
+	title: "Login & Create Account | SurveyPlus Respondents Admin Dashboard",
+	description: "Login to user account and get started with the SurveyPlus Respondents Admin Dashboard",
 };
 
 const authImage: StaticImg = {

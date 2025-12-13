@@ -4,8 +4,9 @@ import DashboardBreadcrumb from "@/components/layout/dashboard-breadcrumb";
 import ViewProfileSidebar from "./view-profile-sidebar";
 
 export const metadata: Metadata = {
-	title: "View Profile & User Details | Survey Plus Sponsor Admin Dashboard",
-	description: "Access detailed user profiles and personal information in the Survey Plus Sponsor Admin Dashboard ",
+	title: "View Profile & User Details | Survey Plus Respondents Admin Dashboard",
+	description:
+		"Access detailed user profiles and personal information in the Survey Plus Respondents Admin Dashboard ",
 };
 
 const ViewProfile = () => {
