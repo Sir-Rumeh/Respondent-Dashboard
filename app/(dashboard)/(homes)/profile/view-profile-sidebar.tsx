@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import AvatarUpload from "./avatar-upload";
 import { useUser } from "@/contexts/UserContext";
 import EditIconSVG from "@/public/assets/svgs/EditIcon";
-import { EditIcon, Loader2, SaveIcon, SaveOff, Tag } from "lucide-react";
+import { Copy, EditIcon, Loader2, SaveIcon, SaveOff, Tag } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { lgasOfNigeria, sponsorTypes, statesOfNigeria } from "@/utils/constants";
 import { updateProfileSchema } from "@/lib/zod";
@@ -21,6 +21,7 @@ import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 
 const ViewProfileSidebar = () => {
+	const [copied, setCopied] = useState(false);
 	const [isEditingSponsorType, setIsEditingSponsorType] = useState<boolean>(false);
 	const [isEditingLocation, setIsEditingLocation] = useState<boolean>(false);
 	const [isEditingPhoneNumber, setIsEditingPhoneNumber] = useState<boolean>(false);
@@ -57,6 +58,18 @@ const ViewProfileSidebar = () => {
 			}
 		} catch (error) {
 			setLoading(false);
+		}
+	};
+
+	const handleCopy = async () => {
+		try {
+			await navigator.clipboard.writeText(loggedInUser?.referral_link || "referralCode");
+			setCopied(true);
+			setTimeout(() => {
+				setCopied(false);
+			}, 2000);
+		} catch (err) {
+			console.error("Failed to copy referral code", err);
 		}
 	};
 
@@ -122,93 +135,28 @@ const ViewProfileSidebar = () => {
 															)}
 														/>
 													</div>
-													{/* <button className="scale-70 cursor-pointer absolute">
-													<EditIconSVG />
-												</button> */}
 												</div>
+
 												<div className="w-full max-w-xl relative">
 													<div className="mb-5">
 														<Label
-															htmlFor="sponsorType"
+															htmlFor="gender"
 															className="text-black dark:text-white mb-3"
 														>
-															Sponsor Type:
+															Gender:
 														</Label>
-
-														{isEditingSponsorType ? (
-															<FormField
-																control={form.control}
-																name="sponsorType"
-																render={({ field }) => (
-																	<FormItem>
-																		<FormControl>
-																			<div className="relative">
-																				<Select
-																					onValueChange={
-																						field.onChange
-																					}
-																					value={
-																						field.value
-																					}
-																				>
-																					<SelectTrigger className="w-full ps-13 pe-6 py-6 rounded-xl bg-neutral-100 dark:bg-slate-800 border border-neutral-300 dark:border-slate-700 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 !shadow-none !ring-0 cursor-pointer">
-																						<SelectValue placeholder="Select sponsor type" />
-																					</SelectTrigger>
-																					<SelectContent>
-																						{sponsorTypes.map(
-																							(
-																								type
-																							) => (
-																								<SelectItem
-																									className="cursor-pointer"
-																									key={
-																										type
-																									}
-																									value={
-																										type
-																									}
-																								>
-																									{
-																										type
-																									}
-																								</SelectItem>
-																							)
-																						)}
-																					</SelectContent>
-																				</Select>
-																			</div>
-																		</FormControl>
-																		<FormMessage />
-																	</FormItem>
-																)}
-															/>
-														) : (
-															<Input
-																name="sponsorType"
-																type="text"
-																id="sponsorType"
-																value={`${loggedInUser?.sponsor_type}`}
-																placeholder="Enter Sponsor Type"
-																disabled={!isEditingSponsorType}
-																className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
-															/>
-														)}
+														<Input
+															name="gender"
+															type="text"
+															id="gender"
+															value={` ${loggedInUser?.gender}`}
+															placeholder="Enter Gender"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
 													</div>
-													<button
-														onClick={() =>
-															setIsEditingSponsorType(
-																!isEditingSponsorType
-															)
-														}
-														className="cursor-pointer absolute top-[40%] -right-10"
-													>
-														{isEditingSponsorType ? (
-															<SaveOff />
-														) : (
-															<EditIcon />
-														)}
-													</button>
 												</div>
+
 												<div className="w-full max-w-xl relative">
 													<div className="mb-5">
 														<Label
@@ -457,6 +405,106 @@ const ViewProfileSidebar = () => {
 														)}
 													</div>
 												</div>
+												<div className="w-full max-w-xl relative">
+													<div className="mb-5">
+														<Label
+															htmlFor="ageGroup"
+															className="text-black dark:text-white mb-3"
+														>
+															Age Group:
+														</Label>
+														<Input
+															name="ageGroup"
+															type="text"
+															id="ageGroup"
+															value={` ${loggedInUser?.age_group}`}
+															placeholder="Enter Age Group"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
+													</div>
+												</div>
+												<div className="w-full max-w-xl relative">
+													<div className="mb-5">
+														<Label
+															htmlFor="settlementArea"
+															className="text-black dark:text-white mb-3"
+														>
+															Settlement Area:
+														</Label>
+														<Input
+															name="settlementArea"
+															type="text"
+															id="settlementArea"
+															value={` ${loggedInUser?.settlement_area}`}
+															placeholder="Enter Settlement Area"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
+													</div>
+												</div>
+												<div className="w-full max-w-xl relative">
+													<div className="mb-5">
+														<Label
+															htmlFor="monthlyIncome"
+															className="text-black dark:text-white mb-3"
+														>
+															Monthly Income:
+														</Label>
+														<Input
+															name="monthlyIncome"
+															type="text"
+															id="monthlyIncome"
+															value={` ${loggedInUser?.monthly_income}`}
+															placeholder="Enter Monthly Income"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
+													</div>
+												</div>
+
+												<div className="w-full max-w-xl relative">
+													<div className="mb-5">
+														<Label
+															htmlFor="educationLevel"
+															className="text-black dark:text-white mb-3"
+														>
+															Education Level:
+														</Label>
+														<Input
+															name="educationLevel"
+															type="text"
+															id="educationLevel"
+															value={` ${loggedInUser?.education}`}
+															placeholder="Enter Education Level"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
+													</div>
+												</div>
+
+												<div className="w-full max-w-xl relative">
+													<div className="mb-5 relative">
+														<Input
+															name="referralLink"
+															type="text"
+															id="referralLink"
+															value={` ${loggedInUser?.referral_link}`}
+															placeholder="Referral link"
+															disabled
+															className="disabled:bg-gray-100 disabled:opacity-100 disabled:border-gray-400 border border-primary/50 px-5 dark:border-primary/50 focus:border-primary/50 dark:focus:border-primary/50 focus-visible:border-primary/50 h-12 rounded-md !shadow-none !ring-0"
+														/>
+														<button
+															onClick={handleCopy}
+															className={`px-4 py-2 rounded-lg text-sm font-medium transition text-primary flex items-center gap-1 cursor-pointer absolute top-2 right-2`}
+															type="button"
+														>
+															<Copy className="h-4 w-4" />
+															{copied ? "Copied!" : "Copy link"}
+														</button>
+													</div>
+												</div>
+
 												<div className="w-full flex items-center justify-end ">
 													<Button
 														type="submit"

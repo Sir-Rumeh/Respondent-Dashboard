@@ -59,7 +59,7 @@ const NotificationsList = () => {
 						{notifications.map((notification) => (
 							<div
 								key={notification.id}
-								className="flex items-start justify-between p-4 rounded-lg bg-card hover:bg-gray-100 transition-colors cursor-pointer"
+								className="flex items-start justify-between p-4 rounded-lg bg-card hover:bg-gray-100 transition-colors cursor-pointer border-b"
 							>
 								<div className="flex-1">
 									<h4 className="text-lg font-semibold ">{notification.title}</h4>

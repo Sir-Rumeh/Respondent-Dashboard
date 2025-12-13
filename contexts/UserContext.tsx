@@ -21,6 +21,11 @@ interface LoggedInUser {
 	points: number;
 	state: string;
 	lga: string;
+	age_group: string;
+	gender: string;
+	settlement_area: string;
+	monthly_income: string;
+	referral_link: string;
 	settlement: string | null;
 	marrital_status: string | null;
 	household: string | null;

@@ -141,7 +141,7 @@ export default function DashboardPage() {
 
 	const handleCopy = async () => {
 		try {
-			await navigator.clipboard.writeText("referralCode");
+			await navigator.clipboard.writeText(loggedInUser?.referral_link || "referralCode");
 			setCopied(true);
 
 			setTimeout(() => {
