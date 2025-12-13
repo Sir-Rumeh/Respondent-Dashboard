@@ -19,6 +19,7 @@ import {
 	Edit2Icon,
 	Edit3,
 	EditIcon,
+	Copy,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -125,6 +126,21 @@ export default function DashboardPage() {
 		setLoading(false);
 	}, []);
 
+	const [copied, setCopied] = useState(false);
+
+	const handleCopy = async () => {
+		try {
+			await navigator.clipboard.writeText("referralCode");
+			setCopied(true);
+
+			setTimeout(() => {
+				setCopied(false);
+			}, 2000);
+		} catch (err) {
+			console.error("Failed to copy referral code", err);
+		}
+	};
+
 	const isLoading = appLoading || loading || loadingUser || !loggedInUser;
 
 	return (
@@ -134,76 +150,60 @@ export default function DashboardPage() {
 			) : (
 				<div className="bg-background min-h-screen px-6 xl:px-8 ">
 					<div className="flex flex-col">
-						<div className="w-full space-y-2 rounded-lg shadow-sm border border-primary/50 mt-6 bg-primary/6 px-8 py-4">
-							<div className="flex justify-between w-full items-center ">
-								<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${
-									username ?? ""
-								}`}</h5>
-								<div className="flex flex-col items-end justify-between">
+						<div className="flex items-center justify-around gap-6 mt-6">
+							<div className="w-[60%] space-y-2 rounded-lg shadow-sm border border-primary/50 bg-primary/6 px-8 py-4">
+								<div className="flex justify-between w-full items-center ">
+									<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${
+										username ?? ""
+									}`}</h5>
+									{/* <div className="flex flex-col items-end justify-between">
 									<p className="text-base opacity-80">Available ask coin:</p>
 									<p className="text-md font-bold">5000</p>
+								</div> */}
+								</div>
+								<div className="flex justify-between items-center ">
+									<div className="flex flex-col gap-1">
+										<p>
+											Email:{" "}
+											<span className="font-semibold">
+												{loggedInUser?.email ?? ""}
+											</span>{" "}
+										</p>
+										<span className="font-semibold">
+											Refer a friend and earn 10 points:
+										</span>{" "}
+										<span className="font-extralight text-xs">
+											Available after the referred friend completes first survey
+										</span>{" "}
+									</div>
+									<div className="flex items-center gap-4">
+										<button
+											onClick={handleCopy}
+											className={`px-4 py-2 rounded-lg text-sm font-medium transition text-primary flex items-center gap-1`}
+											type="button"
+										>
+											<Copy className="h-4 w-4" />
+											{copied ? "Copied!" : "Copy referral code"}
+										</button>
+									</div>
 								</div>
 							</div>
-							<div className="flex justify-between items-center ">
-								<div className="flex flex-col gap-1">
-									<p>
-										User Entity:{" "}
-										<span className="font-semibold">
-											{loggedInUser?.sponsor_type || ""}
-										</span>{" "}
-									</p>
-									<p>
-										Email:{" "}
-										<span className="font-semibold">{loggedInUser?.email ?? ""}</span>{" "}
-									</p>
+							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4">
+								<span className=" text-white font-light">Cash balance:</span>
+								<h5 className="text-white">N100,000:00</h5>
+							</div>
+							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 text-xs grow wrap">
+								<div className="space-y-1 w-full">
+									<p className=" text-white font-light w-full">Total Ask coin balance: </p>
+									<p className=" text-white font-bold">50,000:00 </p>
 								</div>
-								<div className="flex items-center gap-4">
-									<Button
-										type="button"
-										className={cn(
-											"bg-transparent border border-primary hover:bg-primary/20 hover:border-none  text-primary rounded-lg p-5"
-										)}
-										onClick={() => router.push("/profile")}
-									>
-										<Edit />
-										Edit Details
-									</Button>
-
-									{accountConnected ? (
-										<span className="flex items-center text-primary gap-1">
-											{" "}
-											<AccountConnectedIcon /> Connected
-										</span>
-									) : (
-										<Button
-											type="button"
-											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-10 py-5 rounded-lg"
-											onClick={() => {
-												setAccountConnected(true);
-											}}
-										>
-											<ConnectAccountIcon className="animate-spin h-4.5 w-4.5 mr-2" />
-											{isLoading ? <>Connecting Account...</> : <>Connect Account</>}
-										</Button>
-									)}
+								<div className="space-y-1 w-full">
+									<p className=" text-white font-light">Total Ask coin balance: </p>
+									<p className=" text-white font-bold">50,000:00 </p>
 								</div>
 							</div>
 						</div>
 						<div className="flex flex-wrap gap-6 mt-6">
-							<Card
-								onClick={() => setIsCreateSurveyModal(true)}
-								className="bg-foreground rounded-3xl relative cursor-pointer active:scale-[.95]  transition-all disabled:pointer-events-none"
-							>
-								<CardContent className="flex flex-col items-center justify-center min-w-[220px] h-full">
-									<CardTitle className="text-2xl font-bold text-input mt-2">
-										<Plus className="h-6 w-6 dark:text-input text-white" />
-									</CardTitle>
-									<CardDescription className="dark:text-input font-bold px-4  text-white">
-										Create Survey
-									</CardDescription>
-								</CardContent>
-							</Card>
-
 							<Card className="bg-primary/6 rounded-lg shadow-sm border border-primary/50 py-5 px-3 flex flex-row  justify-center items-center text-center ">
 								<div className="flex flex-col justify-center items-center text-center border-r border-foreground/40 px-12 lg:px-14">
 									<CardTitle className="text-2xl font-bold mt-2 text-[#249B00]">
@@ -219,28 +219,21 @@ export default function DashboardPage() {
 										32
 									</CardTitle>
 									<CardDescription className="text-sm font-medium text-gray-500">
-										Closed
-									</CardDescription>
-								</div>
-
-								<div className="flex flex-col justify-center items-center text-center px-12 lg:px-14">
-									<CardTitle className="text-2xl font-bold mt-2 text-[#FF9D00]">8</CardTitle>
-									<CardDescription className="text-sm font-medium text-gray-500">
-										Drafts
+										Completed
 									</CardDescription>
 								</div>
 							</Card>
 							<div className="flex items-center justify-between flex-grow gap-6">
 								<Card className="bg-primary/6 rounded-lg shadow-sm border border-primary/50 py-5 px-5 flex flex-col  justify-center items-center text-center w-full">
-									<CardTitle className="text-2xl font-bold text-input mt-2">95%</CardTitle>
+									<CardTitle className="text-2xl font-bold text-primary mt-2">95%</CardTitle>
 									<CardDescription className="text-sm font-medium text-gray-500">
 										Completion Rate
 									</CardDescription>
 								</Card>
 								<Card className="bg-primary/6 rounded-lg shadow-sm border border-primary/50 py-5 px-5 flex flex-col  justify-center items-center text-center w-full">
-									<CardTitle className="text-2xl font-bold text-input mt-2">126</CardTitle>
+									<CardTitle className="text-2xl font-bold text-primary mt-2">126</CardTitle>
 									<CardDescription className="text-sm font-medium text-gray-500">
-										Total Respondents
+										Total Survey Taken
 									</CardDescription>
 								</Card>
 							</div>

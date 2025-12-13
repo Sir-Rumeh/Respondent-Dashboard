@@ -1,10 +1,7 @@
-import { House, UsersRound, Bell } from "lucide-react";
+import { House, UsersRound, Bell, History } from "lucide-react";
 
 export const data = {
 	navMain: [
-		// 		{
-		// 	label: "Pages",
-		// },
 		{
 			title: "Dashboard",
 			url: "/dashboard",
@@ -15,6 +12,12 @@ export const data = {
 			title: "Profile",
 			url: "/profile",
 			icon: UsersRound,
+			isActive: true,
+		},
+		{
+			title: "History",
+			url: "/history",
+			icon: History,
 			isActive: true,
 		},
 		{
