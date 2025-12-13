@@ -20,6 +20,7 @@ import {
 	Edit3,
 	EditIcon,
 	Copy,
+	CheckCircle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -150,16 +151,12 @@ export default function DashboardPage() {
 			) : (
 				<div className="bg-background min-h-screen px-6 xl:px-8 ">
 					<div className="flex flex-col">
-						<div className="flex items-center justify-around gap-6 mt-6">
-							<div className="w-[60%] space-y-2 rounded-lg shadow-sm border border-primary/50 bg-primary/6 px-8 py-4">
-								<div className="flex justify-between w-full items-center ">
+						<div className="flex items-start justify-around gap-6 mt-6">
+							<div className="w-[58%] space-y-2 rounded-lg shadow-sm border border-primary/50 bg-primary/6 px-8 py-4">
+								<div className="flex justify-between w-full items-center">
 									<h5 className="text-primary/80 dark:text-primary/80 ">{`Hi, ${
 										username ?? ""
 									}`}</h5>
-									{/* <div className="flex flex-col items-end justify-between">
-									<p className="text-base opacity-80">Available ask coin:</p>
-									<p className="text-md font-bold">5000</p>
-								</div> */}
 								</div>
 								<div className="flex justify-between items-center ">
 									<div className="flex flex-col gap-1">
@@ -179,7 +176,7 @@ export default function DashboardPage() {
 									<div className="flex items-center gap-4">
 										<button
 											onClick={handleCopy}
-											className={`px-4 py-2 rounded-lg text-sm font-medium transition text-primary flex items-center gap-1`}
+											className={`px-4 py-2 rounded-lg text-sm font-medium transition text-primary flex items-center gap-1 cursor-pointer`}
 											type="button"
 										>
 											<Copy className="h-4 w-4" />
@@ -188,19 +185,27 @@ export default function DashboardPage() {
 									</div>
 								</div>
 							</div>
-							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4">
-								<span className=" text-white font-light">Cash balance:</span>
+							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 h-30">
+								<span className="text-white font-light">Cash balance:</span>
 								<h5 className="text-white">N100,000:00</h5>
 							</div>
 							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 text-xs grow wrap">
-								<div className="space-y-1 w-full">
-									<p className=" text-white font-light w-full">Total Ask coin balance: </p>
-									<p className=" text-white font-bold">50,000:00 </p>
-								</div>
-								<div className="space-y-1 w-full">
+								<span className="w-full flex items-center gap-1">
 									<p className=" text-white font-light">Total Ask coin balance: </p>
-									<p className=" text-white font-bold">50,000:00 </p>
-								</div>
+									<p className=" text-white font-bold">50,000</p>
+								</span>
+								<span className="w-full flex items-center gap-1">
+									<p className=" text-white font-light">Survey point: </p>
+									<p className=" text-white font-bold">48,970</p>
+								</span>
+								<span className="w-full flex items-center gap-1">
+									<p className=" text-white font-light">Daily streak points: </p>
+									<p className=" text-white font-bold">20</p>
+								</span>
+								<span className="w-full flex items-center gap-1">
+									<p className=" text-white font-light">Referral points: </p>
+									<p className=" text-white font-bold">100</p>
+								</span>
 							</div>
 						</div>
 						<div className="flex flex-wrap gap-6 mt-6">
@@ -214,7 +219,7 @@ export default function DashboardPage() {
 									</CardDescription>
 								</div>
 
-								<div className="flex flex-col justify-center items-center text-center border-r border-foreground/40 px-12 lg:px-14">
+								<div className="flex flex-col justify-center items-center text-center px-12 lg:px-14">
 									<CardTitle className="text-2xl font-bold mt-2 text-[#8B1A10]">
 										32
 									</CardTitle>
@@ -236,13 +241,52 @@ export default function DashboardPage() {
 										Total Survey Taken
 									</CardDescription>
 								</Card>
+								<div className="rounded-lg py-3 px-5 flex flex-col  justify-center items-center text-center w-full space-y-4 relative">
+									<div className="flex items-center gap-4 justify-between w-full">
+										<Button
+											type="button"
+											className={cn(
+												"bg-transparent border border-primary hover:bg-primary/20 hover:border-none  text-primary rounded-lg px-5"
+											)}
+											// onClick={() => router.push("/profile")}
+										>
+											Gift Card
+										</Button>
+										<Button
+											type="button"
+											className={cn(
+												"bg-transparent border border-primary hover:bg-primary/20 hover:border-none  text-primary rounded-lg px-5"
+											)}
+											// onClick={() => router.push("/profile")}
+										>
+											Airtime Top-up
+										</Button>
+									</div>
+									<div className="flex justify-between w-full">
+										<Button
+											type="submit"
+											className="bg-primary hover:bg-primary/90 text-white cursor-pointer px-8 rounded-sm w-full"
+										>
+											Withdraw
+										</Button>
+									</div>
+									<p className="text-xs absolute w-60 top-26">
+										Minimum withdrawal is 1000 coins as cash and 100 coins as airtime
+									</p>
+								</div>
 							</div>
 						</div>
 
 						<div className="mt-10">
 							<div className="w-full px-1">
 								<CardHeader className="flex flex-row items-center justify-between p-0 mb-4">
-									<CardTitle className="text-xl">Survey</CardTitle>
+									<CardTitle className="text-xl flex items-center gap-4">
+										Available Survey
+										<p className="text-gray-600 text-base flex items-center gap-2">
+											Streak: {100} <CheckCircle className="h-4 w-4 text-primary" />
+										</p>
+									</CardTitle>
+
 									<div className="flex items-center space-x-2">
 										<div className="relative rounded-sm w-[300px] bg-foreground/6">
 											<Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -262,51 +306,32 @@ export default function DashboardPage() {
 										{surveys ? (
 											surveys?.map((survey, index) => (
 												<TableRow
-													className="bg-card rounded-lg w-full py-4 flex items-center justify-start gap-5 relative cursor-pointer"
+													className="bg-card rounded-lg w-full p-4 flex items-center justify-start gap-5 relative cursor-pointer"
 													key={index}
 													onClick={() => {
 														setSurveyId(survey.id);
 														setIsSurveyResultModal(true);
 													}}
 												>
-													<TableCell className="">
-														<Button
-															variant="ghost"
-															size="icon"
-															onClick={(e) => {
-																e.preventDefault();
-																e.stopPropagation();
-																router.push(
-																	`/create-survey?from=dashboard&surveyId=${encodeURIComponent(
-																		survey.id
-																	)}`
-																);
-															}}
-														>
-															<EditIcon className="h-4 w-4" />
-														</Button>
-													</TableCell>
 													<TableCell className="font-medium min-w-[400px]">
 														<div className="flex flex-col items-start gap-2 font-bold">
 															<span className="flex items-center justify-between w-full">
 																<h6 className="text-lg">
 																	{survey.survey_name}
 																</h6>
-																<button className="scale-70 cursor-pointer">
-																	<EditIconSVG />
-																</button>
 															</span>
-															<span className="font-normal text-xs">
-																Created on{" "}
-																{survey.created &&
-																	new Date(survey.created)
-																		.toISOString()
-																		.split("T")[0]}{" "}
-																| Modified{" "}
-																{survey.modified &&
-																	new Date(survey.modified)
-																		.toISOString()
-																		.split("T")[0]}
+															<span className="font-normal text-xs flex items-center gap-3">
+																<p className="font-bold">
+																	By Deefrent Media
+																</p>
+																|
+																<p className="">
+																	Created on{" "}
+																	{survey.created &&
+																		new Date(survey.created)
+																			.toISOString()
+																			.split("T")[0]}{" "}
+																</p>
 															</span>
 														</div>
 													</TableCell>
