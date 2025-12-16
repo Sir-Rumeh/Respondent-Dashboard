@@ -15,9 +15,8 @@ export const verifyEmail = async (payload: any): Promise<any> => {
 	}
 };
 
-export const registerBusiness = async (payload: any): Promise<any> => {
-	// export const registerBusiness = async (payload: RegisterBusinessInterface): Promise<any> => {
-	const url = "/api/register-business";
+export const registerUser = async (payload: any): Promise<any> => {
+	const url = "/api/register-user";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
 		return response;

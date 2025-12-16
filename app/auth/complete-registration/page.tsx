@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff, Loader2, LocateIcon, Lock, Mail, MapPin, Phone, Tag, User } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { registerBusiness } from "@/config/auth-actions";
+import { registerUser } from "@/config/auth-actions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -74,15 +74,15 @@ const ConpleteRegistration = () => {
 		formData.append("gender", values.gender);
 		formData.append("password", values.password);
 		//
-		formData.append("age_group", values.ageGroup);
-		formData.append("settlement", values.settlementArea);
-		formData.append("monthly_income", values.monthlyIncome);
-		formData.append("education", values.educationLevel);
+		// formData.append("age_group", values.ageGroup);
+		// formData.append("settlement", values.settlementArea);
+		// formData.append("monthly_income", values.monthlyIncome);
+		// formData.append("education", values.educationLevel);
 		//
 
 		try {
 			setLoading(true);
-			const res = await registerBusiness(formData);
+			const res = await registerUser(formData);
 			if (res) {
 				setLoading(false);
 				toast.success("Registration Successful");

@@ -110,7 +110,7 @@ export default function DashboardPage() {
 	const router = useRouter();
 	const [paginationData, setPaginationData] = useState<PaginationData>({
 		pageNumber: 1,
-		pageSize: 5, // or 10
+		pageSize: 10,
 	});
 
 	const surveyTypes = [
