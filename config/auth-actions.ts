@@ -4,7 +4,6 @@ import AxiosClient from "./axios-client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 export const verifyEmail = async (payload: any): Promise<any> => {
-	// export const verifyEmail = async (payload: VerifyEmailInterface): Promise<any> => {
 	const url = "/api/resend-email-verification";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
@@ -27,7 +26,6 @@ export const registerUser = async (payload: any): Promise<any> => {
 };
 
 export const loginUser = async (payload: AgentLoginInterface): Promise<any> => {
-	// const url = "/agent-login";
 	const url = "/v1/auth/login";
 	try {
 		const response: AxiosResponse<any> = await AxiosClient.post(url, payload);
@@ -59,15 +57,3 @@ export const forgotPassword = async (payload?: any): Promise<any> => {
 		throw error;
 	}
 };
-
-// export const getUserById = async (id: string): Promise<any> => {
-//   try {
-//     const response: AxiosResponse<any> = await AxiosClient.get("/api/user", {
-//       params: { id }, // axios automatically converts to ?id=123
-//     });
-//     return response.data;
-//   } catch (error) {
-//     console.error("Fetching user by id failed:", error);
-//     throw error;
-//   }
-// };

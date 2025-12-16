@@ -197,24 +197,24 @@ export default function DashboardPage() {
 							</div>
 							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 h-30">
 								<span className="text-white font-light">Cash balance:</span>
-								<h5 className="text-white">N100,000:00</h5>
+								<h5 className="text-white">N{loggedInUser?.wallet}</h5>
 							</div>
 							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 text-xs grow wrap">
 								<span className="w-full flex items-center gap-1">
 									<p className=" text-white font-light">Total Ask coin balance: </p>
-									<p className=" text-white font-bold">50,000</p>
+									<p className=" text-white font-bold">{loggedInUser?.ask_coins}</p>
 								</span>
 								<span className="w-full flex items-center gap-1">
 									<p className=" text-white font-light">Survey point: </p>
-									<p className=" text-white font-bold">48,970</p>
+									<p className=" text-white font-bold">{loggedInUser?.points}</p>
 								</span>
 								<span className="w-full flex items-center gap-1">
 									<p className=" text-white font-light">Daily streak points: </p>
-									<p className=" text-white font-bold">20</p>
+									<p className=" text-white font-bold">{loggedInUser?.progress}</p>
 								</span>
 								<span className="w-full flex items-center gap-1">
 									<p className=" text-white font-light">Referral points: </p>
-									<p className=" text-white font-bold">100</p>
+									<p className=" text-white font-bold">{loggedInUser?.redeemable}</p>
 								</span>
 							</div>
 						</div>
