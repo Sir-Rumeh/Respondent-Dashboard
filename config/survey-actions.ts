@@ -5,9 +5,7 @@ import AxiosClient from "./axios-client";
 
 export const getUserSurveys = async (page: number): Promise<any> => {
 	try {
-		// const response: AxiosResponse<any> = await AxiosClient.get("/api/view-surveys?survey_id=100", {
-		// const response: AxiosResponse<any> = await AxiosClient.get("/api/view-my-surveys", {
-		const response: AxiosResponse<any> = await AxiosClient.get("/api/my-surveys?page=1", {
+		const response: AxiosResponse<any> = await AxiosClient.get("/api/my-surveys", {
 			params: { page },
 		});
 		return response;
@@ -19,7 +17,7 @@ export const getUserSurveys = async (page: number): Promise<any> => {
 
 export const viewSurveyDetails = async (id: number | string): Promise<any> => {
 	try {
-		const response: AxiosResponse<any> = await AxiosClient.get("/api/admin/view-survey_detail", {
+		const response: AxiosResponse<any> = await AxiosClient.get("/api/view-surveys", {
 			params: { survey_id: id },
 		});
 		return response;

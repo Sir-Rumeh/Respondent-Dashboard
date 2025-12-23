@@ -21,13 +21,13 @@ import {
 	LayoutList,
 } from "lucide-react";
 import ArrowBackIcon from "@/public/assets/svgs/ArrowBackIcon";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import DraftIcon from "@/public/assets/svgs/DraftIcon";
 import ImportIcon from "@/public/assets/svgs/ImportIcon";
 import CheckoutIcon from "@/public/assets/svgs/CheckoutIcon";
-import CustomDropdown from "../../components/custom-dropdown";
+import CustomDropdown from "../../../components/custom-dropdown";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import CheckoutModal from "./checkout-modal";
+import CheckoutModal from "../checkout-modal";
 import toast from "react-hot-toast";
 import { addQuestionToSurvey, deleteSurveyQuestion, viewSurveyDetails } from "@/config/survey-actions";
 
@@ -45,7 +45,7 @@ interface Question {
 	id: number;
 	questionText: string;
 	answerText: string;
-	type: "single_line_text" | "radio_mode" | "checkbox" | "dropdown";
+	question_type: "single_input" | "radio_group" | "checkbox" | "dropdown";
 	options?: string[];
 	sectionId: number;
 }
@@ -54,13 +54,11 @@ interface QuestionIdMap {
 	[localId: number]: number;
 }
 
-const CreateSurveyPage = () => {
+const TakeSurveyPage = () => {
+	const { surveyId } = useParams<{ surveyId: string }>();
 	const [isCheckoutModal, setIsCheckoutModal] = useState<boolean>(false);
 	const router = useRouter();
 	const searchParams = useSearchParams();
-	const from = searchParams.get("from");
-	const id = searchParams.get("surveyId");
-	const surveyId = parseInt(id || "");
 	const [surveyTitle, setSurveyTitle] = useState();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [isPreview, setIsPreview] = useState<boolean>(false);
@@ -77,7 +75,7 @@ const CreateSurveyPage = () => {
 			id: 1,
 			questionText: "What color is this",
 			answerText: "Option 1",
-			type: "single_line_text",
+			question_type: "single_input",
 			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
 			sectionId: 1,
 		},
@@ -85,7 +83,7 @@ const CreateSurveyPage = () => {
 			id: 2,
 			questionText: "What color is this",
 			answerText: "Option 1",
-			type: "radio_mode",
+			question_type: "radio_group",
 			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
 			sectionId: 1,
 		},
@@ -93,7 +91,7 @@ const CreateSurveyPage = () => {
 			id: 3,
 			questionText: "What color is this",
 			answerText: "Option 1",
-			type: "checkbox",
+			question_type: "checkbox",
 			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
 			sectionId: 1,
 		},
@@ -101,75 +99,19 @@ const CreateSurveyPage = () => {
 			id: 4,
 			questionText: "What color is this",
 			answerText: "Option 1",
-			type: "dropdown",
+			question_type: "dropdown",
 			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
 			sectionId: 1,
 		},
 	]);
 
-	const getDbQuestionId = (localId: number): number | undefined => {
-		return questionDbIdMap[localId];
-	};
-
-	const handleAddSection = () => {
-		const newSectionId = sections.length + 1;
-		const newSection: SectionInterface = {
-			id: newSectionId,
-			title: `Section ${newSectionId}`,
-		};
-		setSections([...sections, newSection]);
-		toast.success("New section added. Future questions will be added here.");
-	};
-
-	const handleSectionTitleChange = (id: number, newTitle: string) => {
-		setSections(sections.map((s) => (s.id === id ? { ...s, title: newTitle } : s)));
-	};
-
-	const handleAddQuestion = () => {
-		const currentSectionId = sections.length > 0 ? sections[sections.length - 1].id : 1;
-		setQuestions([
-			...questions,
-			{
-				id: questions.length + 1,
-				questionText: "",
-				answerText: "",
-				type: "single_line_text",
-				options: [],
-				sectionId: currentSectionId,
-			},
-		]);
-	};
-
-	const handleDeleteQuestion = async (id: number) => {
-		// Check if the question was added to the survey (i.e., if it has an entry in the DB)
-		const wasAddedToSurvey = addedQuestionIds.includes(id);
-		if (wasAddedToSurvey) {
-			setDeleteQuestionLoadingStates((prev) => ({ ...prev, [id]: true }));
-			try {
-				const questionId = getDbQuestionId(id);
-				await deleteSurveyQuestion(questionId);
-				setQuestions(questions.filter((question) => question.id !== id));
-				setAddedQuestionIds((prev) => prev.filter((qId) => qId !== id)); // Remove from tracked added IDs
-				toast.success("Question deleted successfully from the survey.");
-			} catch (error) {
-				toast.error("Failed to delete question from the survey.");
-				console.error("Deletion error:", error);
-			} finally {
-				setDeleteQuestionLoadingStates((prev) => ({ ...prev, [id]: false }));
-			}
-		} else {
-			setQuestions(questions.filter((question) => question.id !== id));
-			toast.success("Question deleted locally.");
-		}
-	};
-
 	const handleQuestionChange = (id: number, field: keyof Question, value: any) => {
 		setQuestions(
 			questions.map((question) => {
 				if (question.id === id) {
-					if (field === "type") {
+					if (field === "question_type") {
 						// Reset options when switching question types
-						if (value === "Radio mode" || value === "Checkbox" || value === "Dropdown") {
+						if (value === "radio_group" || value === "checkbox" || value === "dropdown") {
 							return {
 								...question,
 								[field]: value,
@@ -186,121 +128,6 @@ const CreateSurveyPage = () => {
 		);
 	};
 
-	const handleAddOption = (questionId: number) => {
-		setQuestions(
-			questions.map((question) => {
-				if (question.id === questionId && question.options) {
-					const newOption = `Option ${question.options.length + 1}`;
-					return {
-						...question,
-						options: [...question.options, newOption],
-					};
-				}
-				return question;
-			})
-		);
-	};
-
-	const handleDeleteOption = (questionId: number, optionIndex: number) => {
-		setQuestions(
-			questions.map((question) => {
-				if (question.id === questionId && question.options) {
-					return {
-						...question,
-						options: question.options.filter((_, index) => index !== optionIndex),
-					};
-				}
-				return question;
-			})
-		);
-	};
-
-	const handleValidateQuestions = (questions: Question[]): boolean => {
-		let isValid = true;
-		// const questionsToValidate = questions.slice(0, -1);
-		for (const q of questions) {
-			if (!q.questionText.trim()) {
-				toast.error(
-					<span>
-						Question <strong>#{q.id}</strong> is missing a question text
-					</span>
-				);
-				isValid = false;
-			}
-			if (!q.answerText.trim()) {
-				toast.error(
-					<span>
-						Question <strong>#{q.id}</strong> is missing an answer text
-					</span>
-				);
-				isValid = false;
-			}
-		}
-		return isValid;
-	};
-
-	const handleValidateQuestion = (questions: Question[], id: number): boolean => {
-		let isValid = true;
-		const q = questions.find((question) => question.id === id);
-
-		if (!q) {
-			toast.error(`Question with id ${id} not found`);
-			return false;
-		}
-
-		if (!q.questionText.trim()) {
-			toast.error(
-				<span>
-					Question <strong>#{q.id}</strong> is missing a question text
-				</span>
-			);
-			isValid = false;
-		}
-
-		if (!q.answerText.trim()) {
-			toast.error(
-				<span>
-					Question <strong>#{q.id}</strong> is missing an answer text
-				</span>
-			);
-			isValid = false;
-		}
-
-		return isValid;
-	};
-
-	const handleAddQuestionToSurvey = async (question: Question) => {
-		const formData = new FormData();
-		const questionsValid = handleValidateQuestion(questions, question.id);
-		if (!questionsValid) return;
-		const parentSection = sections.find((s) => s.id === question.sectionId);
-		const sectionName = parentSection ? parentSection.title : "";
-		formData.append("question", question.questionText);
-		formData.append("category", category);
-		formData.append("question_type", question.type.toLowerCase().replace(/\s+/g, "_"));
-		formData.append("options", question?.options?.join(",") || "");
-		formData.append("survey_id", surveyId.toString() || "0");
-		formData.append("screening_type", "0");
-		formData.append("section_name", sectionName);
-		setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: true }));
-		try {
-			const res = await addQuestionToSurvey(formData);
-			if (res) {
-				setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
-				setAddedQuestionIds((prev) => [...prev, question.id]);
-				setQuestionDbIdMap((prev) => ({
-					...prev,
-					[question.id]: res?.data?.id,
-				}));
-				toast.success("Question added successfully");
-			}
-		} catch (error) {
-			setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
-		} finally {
-			setAddToSurveyloadingStates((prev) => ({ ...prev, [question.id]: false }));
-		}
-	};
-
 	useEffect(() => {
 		if (!surveyId) return router.push("/dashboard");
 
@@ -308,8 +135,8 @@ const CreateSurveyPage = () => {
 			setIsLoading(true);
 			try {
 				const res = surveyId && (await viewSurveyDetails(surveyId));
-				setSurveyTitle(res.data.survey_name);
-				setSurveyDetails(res.data);
+				setSurveyTitle(res.survey_name);
+				setSurveyDetails(res);
 			} catch (err) {
 				setIsLoading(false);
 				console.error("Error fetching surveys:", err);
@@ -398,7 +225,7 @@ const CreateSurveyPage = () => {
 													>
 														Answer
 													</Label>
-													{question.type === "single_line_text" && (
+													{question.question_type === "single_input" && (
 														<textarea
 															id={`answer-${question.id}`}
 															placeholder="Enter answer here"
@@ -413,9 +240,9 @@ const CreateSurveyPage = () => {
 															className="border border-gray-400 h-12 !shadow-none !ring-0 min-h-[150px] w-full rounded-sm px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 														/>
 													)}
-													{(question.type === "radio_mode" ||
-														question.type === "checkbox" ||
-														question.type === "dropdown") && (
+													{(question.question_type === "radio_group" ||
+														question.question_type === "checkbox" ||
+														question.question_type === "dropdown") && (
 														<>
 															<div className="space-y-4">
 																{question.options?.map(
@@ -424,8 +251,8 @@ const CreateSurveyPage = () => {
 																			key={optionIndex}
 																			className="flex items-center gap-2 relative focus:border-primary border-b"
 																		>
-																			{question.type ===
-																				"radio_mode" && (
+																			{question.question_type ===
+																				"radio_group" && (
 																				<input
 																					type="radio"
 																					name={`radio-${question.id}`}
@@ -441,7 +268,7 @@ const CreateSurveyPage = () => {
 																					}
 																				/>
 																			)}
-																			{question.type ===
+																			{question.question_type ===
 																				"checkbox" && (
 																				<input
 																					type="checkbox"
@@ -457,7 +284,7 @@ const CreateSurveyPage = () => {
 																					}
 																				/>
 																			)}
-																			{question.type ===
+																			{question.question_type ===
 																				"dropdown" && (
 																				<SelectPrimitive.Icon
 																					asChild
@@ -485,31 +312,6 @@ const CreateSurveyPage = () => {
 															</div>
 														</>
 													)}
-													<div className="flex justify-end items-center gap-4 mt-3">
-														<Button
-															onClick={() =>
-																handleAddQuestionToSurvey(question)
-															}
-															className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white"
-															disabled={addedQuestionIds.includes(
-																question.id
-															)}
-														>
-															{addedQuestionIds.includes(question.id) ? (
-																"Added to survey"
-															) : addToSurveyloadingStates[question.id] ? (
-																<>
-																	<Loader2 className="animate-spin h-4.5 w-4.5 mr-2" />
-																	Adding...
-																</>
-															) : (
-																<>
-																	<Plus className="h-4 w-4" />
-																	Add question to survey
-																</>
-															)}
-														</Button>
-													</div>
 												</div>
 											</div>
 										</div>
@@ -534,11 +336,11 @@ const CreateSurveyPage = () => {
 			<CheckoutModal
 				isOpen={isCheckoutModal}
 				onClose={() => setIsCheckoutModal(false)}
-				surveyId={surveyId}
+				surveyId={parseInt(surveyId)}
 				numberOfQuestions={numberOfQuestions}
 			/>
 		</>
 	);
 };
 
-export default CreateSurveyPage;
+export default TakeSurveyPage;

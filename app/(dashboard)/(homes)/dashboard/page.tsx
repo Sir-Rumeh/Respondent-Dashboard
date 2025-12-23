@@ -197,7 +197,9 @@ export default function DashboardPage() {
 							</div>
 							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 h-30">
 								<span className="text-white font-light">Cash balance:</span>
-								<h5 className="text-white">N{loggedInUser?.wallet}</h5>
+								<h5 className="text-white">
+									N{loggedInUser?.wallet === 0 ? "0,000,000:00" : loggedInUser?.wallet}
+								</h5>
 							</div>
 							<div className="space-y-2 rounded-lg shadow-sm bg-primary p-4 text-xs grow wrap">
 								<span className="w-full flex items-center gap-1">
@@ -294,7 +296,8 @@ export default function DashboardPage() {
 									<CardTitle className="text-xl flex items-center gap-4">
 										Available Survey
 										<p className="text-gray-600 text-base flex items-center gap-2">
-											Streak: {100} <CheckCircle className="h-4 w-4 text-primary" />
+											Streak: {loggedInUser?.progress}{" "}
+											<CheckCircle className="h-4 w-4 text-primary" />
 										</p>
 									</CardTitle>
 
@@ -393,9 +396,7 @@ export default function DashboardPage() {
 														<button
 															onClick={() => {
 																router.push(
-																	`/take-survey?from=dashboard&surveyId=${encodeURIComponent(
-																		survey.id
-																	)}`
+																	`/take-survey/${survey.id}`
 																);
 															}}
 															className={`px-4 py-2 rounded-lg font-bold transition text-primary flex items-center gap-1 cursor-pointer `}
