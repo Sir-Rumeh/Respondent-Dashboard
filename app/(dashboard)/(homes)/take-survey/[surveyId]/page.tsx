@@ -64,46 +64,26 @@ const TakeSurveyPage = () => {
 	const [isPreview, setIsPreview] = useState<boolean>(false);
 	const [surveyDetails, setSurveyDetails] = useState<any>();
 	const [category, setCategory] = useState<string>("");
-	const [addToSurveyloadingStates, setAddToSurveyloadingStates] = useState<{ [key: number]: boolean }>({});
-	const [deleteQuestionLoadingStates, setDeleteQuestionLoadingStates] = useState<{ [key: number]: boolean }>({});
-	const [addedQuestionIds, setAddedQuestionIds] = useState<number[]>([]);
 	const [numberOfQuestions, setNumberOfQuestions] = useState<number>(0);
 	const [questionDbIdMap, setQuestionDbIdMap] = useState<QuestionIdMap>({});
 	const [sections, setSections] = useState<SectionInterface[]>([{ id: 1, title: "Section 1" }]);
-	const [questions, setQuestions] = useState<Question[]>([
-		{
-			id: 1,
-			questionText: "What color is this",
-			answerText: "Option 1",
-			question_type: "single_input",
-			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
-			sectionId: 1,
-		},
-		{
-			id: 2,
-			questionText: "What color is this",
-			answerText: "Option 1",
-			question_type: "radio_group",
-			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
-			sectionId: 1,
-		},
-		{
-			id: 3,
-			questionText: "What color is this",
-			answerText: "Option 1",
-			question_type: "checkbox",
-			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
-			sectionId: 1,
-		},
-		{
-			id: 4,
-			questionText: "What color is this",
-			answerText: "Option 1",
-			question_type: "dropdown",
-			options: ["Option 1", "Option 2", "Option 3", "Option 4"],
-			sectionId: 1,
-		},
-	]);
+	const [questions, setQuestions] = useState<Question[]>([]);
+
+	// Map backend question types to local question_type values
+	const mapQuestionType = (type: string) => {
+		switch (type) {
+			case "single_line_text":
+				return "single_input" as Question["question_type"];
+			case "radio_group":
+				return "radio_group" as Question["question_type"];
+			case "checkbox":
+				return "checkbox" as Question["question_type"];
+			case "dropdown":
+				return "dropdown" as Question["question_type"];
+			default:
+				return "single_input" as Question["question_type"];
+		}
+	};
 
 	const handleQuestionChange = (id: number, field: keyof Question, value: any) => {
 		setQuestions(
@@ -137,6 +117,18 @@ const TakeSurveyPage = () => {
 				const res = surveyId && (await viewSurveyDetails(surveyId));
 				setSurveyTitle(res.survey_name);
 				setSurveyDetails(res);
+				// Map backend questionnaire to local Question interface
+				if (res?.questionnaire && Array.isArray(res.questionnaire)) {
+					const mapped = res.questionnaire.map((q: any, idx: number) => ({
+						id: q.question_id ?? idx + 1,
+						questionText: q.question ?? "",
+						answerText: "",
+						question_type: mapQuestionType(q.question_type),
+						options: q.options && q.options.length ? q.options : undefined,
+						sectionId: q.section_id ?? 1,
+					}));
+					setQuestions(mapped);
+				}
 			} catch (err) {
 				setIsLoading(false);
 				console.error("Error fetching surveys:", err);
@@ -150,18 +142,6 @@ const TakeSurveyPage = () => {
 	useEffect(() => {
 		setNumberOfQuestions(questions.length);
 	}, [questions]);
-
-	const modeTypes = [
-		{ value: "Questionaire mode", label: "Questionaire Mode" },
-		{ value: "Screening mode", label: "Screening Mode" },
-	];
-
-	const questionTypes = [
-		{ value: "single_line_text", label: "single_line_text" },
-		{ value: "Radio mode", label: "Radio mode" },
-		{ value: "Checkbox", label: "Checkbox" },
-		{ value: "Dropdown", label: "Dropdown" },
-	];
 
 	return (
 		<>
@@ -204,7 +184,7 @@ const TakeSurveyPage = () => {
 												<div className="w-full mt-5">
 													<Label
 														htmlFor={`question-${question.id}`}
-														className="sr-only"
+														className="mb-2 font-semibold text-gray-700"
 													>
 														Question
 													</Label>
