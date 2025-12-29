@@ -30,7 +30,6 @@ import NoActiveSurveySVG from "@/public/assets/svgs/NoActiveSurvey";
 import CreateSurveyModal from "./create-survey-modal";
 import CustomDropdown from "../../components/custom-dropdown";
 import { useRouter } from "next/navigation";
-import SurveyResultModal from "./survey-result-modal";
 import { useUser } from "@/contexts/UserContext";
 import { getLoggedInUser } from "@/config/auth-actions";
 import { getUserSurveys } from "@/config/survey-actions";
@@ -428,12 +427,6 @@ export default function DashboardPage() {
 					</div>
 				</div>
 			)}
-
-			<SurveyResultModal
-				surveyId={surveyId}
-				isOpen={isSurveyResultModal}
-				onClose={() => setIsSurveyResultModal(false)}
-			/>
 			<WithdrawalModal isOpen={isWithdrawModal} onClose={() => setIsWithdrawModal(false)} />
 			<AirtimeTopUpModal isOpen={isTopUpModal} onClose={() => setIsTopUpModal(false)} />
 		</>
